@@ -1,6 +1,6 @@
 # Android-to-JavaScript API
 
-The Android app embeds Mozilla Rhino 1.7.15. Scripts run in Rhino interpreter mode with optimizationLevel = -1, so the engine does not generate JVM class files for Android ART to load.
+The Android app embeds Mozilla Rhino 1.7.15.1. Scripts run in Rhino interpreter mode with optimizationLevel = -1, so the engine does not generate JVM class files for Android ART to load.
 
 ## Global objects
 
