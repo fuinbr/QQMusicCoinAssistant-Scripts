@@ -10,14 +10,14 @@
       "name": "金币任务识别",
       "description": "使用 Rhino JavaScript 检查当前 QQ 音乐页面并输出可见节点信息；当前版本仅做页面检查，不执行任务点击。",
       "entrypoint": "scripts/main.js",
-      "sha256": "c57b99ffbfb2e1f1f2649ffbbef22635e7365123cccfbd367a4a06c6510957bf",
+      "sha256": "6b34d40a03048c995c370cab914d8d1cac562cd73e119a7bfcacb14a1e9da80c",
       "version": "0.2.0"
     }
   ],
   "files": [
     {
       "path": "scripts/main.js",
-      "sha256": "c57b99ffbfb2e1f1f2649ffbbef22635e7365123cccfbd367a4a06c6510957bf"
+      "sha256": "6b34d40a03048c995c370cab914d8d1cac562cd73e119a7bfcacb14a1e9da80c"
     }
   ],
   "releaseNotes": "Switch the script runtime from Groovy to Rhino JavaScript interpreter mode for Android ART compatibility."
