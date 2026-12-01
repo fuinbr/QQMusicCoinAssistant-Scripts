@@ -112,6 +112,19 @@
         }
         return null;
     }
+    function waitForResultPage(timeoutMs, beforeBalance) {
+        var elapsed = 0;
+        while (elapsed <= timeoutMs) {
+            if (pkg() !== QQ) return null;
+            var p = page();
+            if (p && (hasCoinCenterSignature(p) ||
+                hasRewardEvidence(p, beforeBalance) ||
+                hasAny(p, BONUS_ENTRY))) return p;
+            if (!wait(POLL_MS)) return null;
+            elapsed += POLL_MS;
+        }
+        return page();
+    }
     function returnFromExternal() {
         info("任务跳转到了 QQ 音乐以外的页面；仅等待播放，不操作外部应用");
         if (!wait(VIDEO_MIN_WAIT_MS)) return false;
@@ -218,9 +231,10 @@
         return;
     }
 
-    coinPage = waitForCoinCenter(15000);
-    if (!coinPage || !hasCoinCenterSignature(coinPage)) {
-        fail("视频流程结束后未能确认返回金币中心", "video-task-center-return");
+    coinPage = waitForResultPage(15000, beforeBalance);
+    if (!coinPage || (!hasCoinCenterSignature(coinPage) &&
+        !hasRewardEvidence(coinPage, beforeBalance) && !hasAny(coinPage, BONUS_ENTRY))) {
+        fail("视频流程结束后既未返回金币中心，也未发现奖励结果页", "video-task-center-return");
         return;
     }
 
