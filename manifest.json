@@ -26,7 +26,7 @@
       "name": "看视频领金币（单任务）",
       "description": "只执行一个看视频领金币任务；识别视频播放页，等待真实播放，返回金币中心并核验奖励及浏览5秒奖励。不处理其他任务。",
       "entrypoint": "scripts/task-video-coin.js",
-      "sha256": "d1e42e1e7972bb071bcc17b2e08bac4e91aebfaecacd8a3b9b3ff682a2cd6a12",
+      "sha256": "5979104537cc982d6f88966395ba683118132948e04c018547725aec81884bf0",
       "version": "0.1.0"
     }
   ],
@@ -41,7 +41,7 @@
     },
     {
       "path": "scripts/task-video-coin.js",
-      "sha256": "d1e42e1e7972bb071bcc17b2e08bac4e91aebfaecacd8a3b9b3ff682a2cd6a12"
+      "sha256": "5979104537cc982d6f88966395ba683118132948e04c018547725aec81884bf0"
     }
   ],
   "releaseNotes": "Add a dedicated one-at-a-time video coin task script with playback and reward verification."
