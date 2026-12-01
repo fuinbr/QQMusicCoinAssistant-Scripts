@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.4.0",
+  "scriptVersion": "0.5.0",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -20,6 +20,14 @@
       "entrypoint": "scripts/coin-page-scanner.js",
       "sha256": "87ff7e67fdbff4740926cfd74f0ca6f7c7e69c4115f3eed1d66d41d0e2f4c59e",
       "version": "0.1.0"
+    },
+    {
+      "id": "coin-video-task",
+      "name": "看视频领金币（单任务）",
+      "description": "只执行一个看视频领金币任务；识别视频播放页，等待真实播放，返回金币中心并核验奖励及浏览5秒奖励。不处理其他任务。",
+      "entrypoint": "scripts/task-video-coin.js",
+      "sha256": "7d00969208633375c0e43c07e7f22ac4e0a1b5d05213cf12b59567cc23f5f995",
+      "version": "0.1.0"
     }
   ],
   "files": [
@@ -30,7 +38,11 @@
     {
       "path": "scripts/coin-page-scanner.js",
       "sha256": "87ff7e67fdbff4740926cfd74f0ca6f7c7e69c4115f3eed1d66d41d0e2f4c59e"
+    },
+    {
+      "path": "scripts/task-video-coin.js",
+      "sha256": "7d00969208633375c0e43c07e7f22ac4e0a1b5d05213cf12b59567cc23f5f995"
     }
   ],
-  "releaseNotes": "Add a read-only page structure scanner that reports resource IDs and clickable ancestors for QQ Music coin task debugging."
+  "releaseNotes": "Add a dedicated one-at-a-time video coin task script with playback and reward verification."
 }
