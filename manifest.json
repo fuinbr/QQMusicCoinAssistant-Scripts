@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.3.0",
+  "scriptVersion": "0.4.0",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -12,13 +12,25 @@
       "entrypoint": "scripts/main.js",
       "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455",
       "version": "0.3.0"
+    },
+    {
+      "id": "coin-page-scanner",
+      "name": "金币页面结构扫描（只读）",
+      "description": "扫描当前 QQ 音乐页面的文本、控件 resource-id、可点击状态及可点击父节点；只采集不点击，适合电脑端调试任务入口。",
+      "entrypoint": "scripts/coin-page-scanner.js",
+      "sha256": "87ff7e67fdbff4740926cfd74f0ca6f7c7e69c4115f3eed1d66d41d0e2f4c59e",
+      "version": "0.1.0"
     }
   ],
   "files": [
     {
       "path": "scripts/main.js",
       "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455"
+    },
+    {
+      "path": "scripts/coin-page-scanner.js",
+      "sha256": "87ff7e67fdbff4740926cfd74f0ca6f7c7e69c4115f3eed1d66d41d0e2f4c59e"
     }
   ],
-  "releaseNotes": "Add a continuous video coin-task state machine with QQ Music navigation, external-app/WebView return handling, reward confirmation, and repeated five-second browse bonuses."
+  "releaseNotes": "Add a read-only page structure scanner that reports resource IDs and clickable ancestors for QQ Music coin task debugging."
 }
