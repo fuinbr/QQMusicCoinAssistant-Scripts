@@ -35,10 +35,14 @@
         return out;
     }
     function hasAny(p, words) {
-        var labels = texts(p);
-        for (var i = 0; i < labels.length; i++) {
-            for (var j = 0; j < words.length; j++) {
-                if (labels[i].toLowerCase().indexOf(String(words[j]).toLowerCase()) >= 0) return true;
+        if (!p) return false;
+        for (var j = 0; j < words.length; j++) {
+            var matches = p.findAll(String(words[j]), false);
+            for (var i = 0; i < matches.size(); i++) {
+                var node = matches.get(i);
+                if (!node.visible) continue;
+                var value = String(node.text || "") + " " + String(node.contentDescription || "");
+                if (value.toLowerCase().indexOf(String(words[j]).toLowerCase()) >= 0) return true;
             }
         }
         return false;
