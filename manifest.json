@@ -1,14 +1,24 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scriptVersion": "0.1.0",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.groovy",
+  "scripts": [
+    {
+      "id": "coin-task-inspector",
+      "name": "金币任务识别",
+      "description": "检查当前 QQ 音乐页面并输出可见节点信息；当前版本仅做页面检查，不执行任务点击。",
+      "entrypoint": "scripts/main.groovy",
+      "sha256": "82cd304cc702e1087e551ae830f5eb084a32669aa50ae78cc23e08c7691c1daf",
+      "version": "0.1.0"
+    }
+  ],
   "files": [
     {
       "path": "scripts/main.groovy",
       "sha256": "82cd304cc702e1087e551ae830f5eb084a32669aa50ae78cc23e08c7691c1daf"
     }
   ],
-  "releaseNotes": "Initial script contract and safe entrypoint scaffold."
+  "releaseNotes": "Add multi-script catalog format; the app can list, download, verify and select scripts."
 }
