@@ -8,7 +8,7 @@
     var QQ = "com.tencent.qqmusic";
     var VIDEO_ENTRY = "看视频领金币";
     var BONUS_ENTRY = ["浏览5秒再领99金币", "浏览5秒再领", "浏览 5 秒再领"];
-    var VIDEO_SIGNATURES = ["观看完视频", "点击打开静音", "视频播放", "广告"];
+    var VIDEO_SIGNATURES = ["观看完视频", "点击打开静音", "视频播放"];
     var REWARD_SIGNATURES = ["恭喜您获得", "恭喜获得", "获得奖励", "领取成功", "已获得金币"];
     var POLL_MS = 500;
     var VIDEO_MIN_WAIT_MS = 15000;
@@ -106,7 +106,7 @@
         while (elapsed <= timeoutMs) {
             if (pkg() !== QQ) return "external";
             var p = page();
-            if (p && !hasCoinCenterSignature(p) && hasAny(p, VIDEO_SIGNATURES)) return p;
+            if (p && hasAny(p, VIDEO_SIGNATURES)) return p;
             if (!wait(POLL_MS)) return null;
             elapsed += POLL_MS;
         }
