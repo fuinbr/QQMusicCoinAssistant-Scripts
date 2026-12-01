@@ -10,14 +10,14 @@
       "name": "金币任务自动执行",
       "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
       "entrypoint": "scripts/main.js",
-      "sha256": "c246a39b7287aaac6b309cead661ca54e3db8be1a6c690cca4521031ca028da2",
+      "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455",
       "version": "0.3.0"
     }
   ],
   "files": [
     {
       "path": "scripts/main.js",
-      "sha256": "c246a39b7287aaac6b309cead661ca54e3db8be1a6c690cca4521031ca028da2"
+      "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455"
     }
   ],
   "releaseNotes": "Add a continuous video coin-task state machine with QQ Music navigation, external-app/WebView return handling, reward confirmation, and repeated five-second browse bonuses."
