@@ -1,24 +1,24 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.2.0",
+  "scriptVersion": "0.3.0",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
   "scripts": [
     {
       "id": "coin-task-inspector",
-      "name": "金币任务识别",
-      "description": "使用 Rhino JavaScript 检查当前 QQ 音乐页面并输出可见节点信息；当前版本仅做页面检查，不执行任务点击。",
+      "name": "金币任务自动执行",
+      "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
       "entrypoint": "scripts/main.js",
-      "sha256": "6b34d40a03048c995c370cab914d8d1cac562cd73e119a7bfcacb14a1e9da80c",
-      "version": "0.2.0"
+      "sha256": "c246a39b7287aaac6b309cead661ca54e3db8be1a6c690cca4521031ca028da2",
+      "version": "0.3.0"
     }
   ],
   "files": [
     {
       "path": "scripts/main.js",
-      "sha256": "6b34d40a03048c995c370cab914d8d1cac562cd73e119a7bfcacb14a1e9da80c"
+      "sha256": "c246a39b7287aaac6b309cead661ca54e3db8be1a6c690cca4521031ca028da2"
     }
   ],
-  "releaseNotes": "Switch the script runtime from Groovy to Rhino JavaScript interpreter mode for Android ART compatibility."
+  "releaseNotes": "Add a continuous video coin-task state machine with QQ Music navigation, external-app/WebView return handling, reward confirmation, and repeated five-second browse bonuses."
 }
