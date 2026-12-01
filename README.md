@@ -7,7 +7,7 @@ Independent Groovy scripts for the native Android QQ Music Coin Assistant.
 - `dev`: scripts under active development.
 
 ## Runtime contract
-Scripts run inside the Android app's embedded Groovy runtime. They must use only the host APIs documented in `docs/api-reference.md`; Android framework objects are not exposed directly.
+Scripts run inside the Android app's embedded Apache Groovy 6.0.0 Android runtime. The app provides the host APIs documented in `docs/api-reference.md`. The runtime is not a security sandbox: scripts execute in the app process, so only use repositories and scripts you own and trust. The app exposes a deliberately limited host API, but Groovy code must still be treated as executable code.
 
 ## Safety
 - Do not fabricate video, ad, listening, or browsing time.
@@ -17,7 +17,7 @@ Scripts run inside the Android app's embedded Groovy runtime. They must use only
 - On an ambiguous match, log diagnostics and stop rather than guessing.
 
 ## Development
-Edit scripts in this repository. The Android app checks `manifest.json`, downloads the selected channel, verifies SHA-256 hashes, and caches the last known-good version locally.
+Edit scripts in this repository. The Android app checks `manifest.json`, downloads the selected channel, verifies SHA-256 hashes, and caches the last known-good version locally. In the app, select a downloaded script and tap **Run selected script**; use **Stop current script** to send a cooperative cancellation request. A script that loops without calling the host APIs may not respond to stop.
 
 ## Script catalog
 
