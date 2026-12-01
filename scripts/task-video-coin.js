@@ -156,14 +156,15 @@
             return { ok: true, claimed: false };
         }
         if (target.ambiguous) return { ok: false, claimed: false };
-        info("发现浏览5秒奖励，开始领取");
+        var bonusBeforeBalance = balance(p);
+        info("发现浏览5秒奖励，开始领取；领取前余额=" + (bonusBeforeBalance || "未识别"));
         if (!target.node.click()) return { ok: false, claimed: false };
         if (!wait(5000)) return { ok: false, claimed: false };
 
         var elapsed = 0;
         while (elapsed <= 5000) {
             p = page();
-            if (p && hasRewardEvidence(p, beforeBalance)) {
+            if (p && hasRewardEvidence(p, bonusBeforeBalance)) {
                 info("已检测到浏览奖励到账提示或金币余额增加");
                 return { ok: true, claimed: true };
             }
