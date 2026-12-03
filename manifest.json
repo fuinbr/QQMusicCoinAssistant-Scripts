@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.5.0",
+  "scriptVersion": "0.6.0",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -78,7 +78,16 @@
     {
       "path": "scripts/demo-list-loop-and-retry.js",
       "sha256": "65c539bcc651dcdd7906fb0917b04f4dd9f219fc6ab6993ed8bc79e0e2ad8188"
+    },
+    {
+      "path": "lib/qq-script-kit.js"
+    },
+    {
+      "path": "data/control_library.json"
+    },
+    {
+      "path": "data/page_library.json"
     }
   ],
-  "releaseNotes": "Add reusable Rhino helper kit and three runnable flow demos."
+  "releaseNotes": "Add Windows App GitHub task sync, selectable local tasks, and shared named control/page runtime."
 }
