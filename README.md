@@ -27,7 +27,7 @@ The Android runtime executes JavaScript with Rhino ES6. The reusable helper libr
 - `Wait.seconds(5)`, `Wait.page("页面名", timeoutMs)`, `Wait.text("文字", timeoutMs)`
 - `Flow.step("步骤名", fn)` and `Flow.sub("子流程名", fn)`
 
-The helper is intentionally a copy-in library: because the runtime currently evaluates one selected JavaScript entrypoint and does not provide a module loader, copy the contents of `lib/qq-script-kit.js` to the top of a demo or task script before running it. The examples below are templates, not manifest entries.
+The helper is intentionally a copy-in library: because the runtime currently evaluates one selected JavaScript entrypoint and does not provide a module loader, copy the contents of `lib/qq-script-kit.js` to the top of a demo or task script before running it. The files under `examples/` are readable source templates; three bundled runnable copies are also published in the script picker.
 
 ### Examples
 
