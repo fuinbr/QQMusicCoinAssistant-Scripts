@@ -1,13 +1,13 @@
 # QQMusicCoinAssistant Scripts
 
-Independent Groovy scripts for the native Android QQ Music Coin Assistant.
+Independent Rhino JavaScript scripts for the native Android QQ Music Coin Assistant.
 
 ## Channels
 - `stable`: scripts intended for normal use.
 - `dev`: scripts under active development.
 
 ## Runtime contract
-Scripts run inside the Android app's embedded Apache Groovy 6.0.0 Android runtime. The app provides the host APIs documented in `docs/api-reference.md`. The runtime is not a security sandbox: scripts execute in the app process, so only use repositories and scripts you own and trust. The app exposes a deliberately limited host API, but Groovy code must still be treated as executable code.
+Scripts run inside the Android app's embedded Mozilla Rhino 1.7.15.1 JavaScript runtime. The app provides the host APIs documented in `docs/api-reference.md`. The runtime is not a security sandbox: scripts execute in the app process, so only use repositories and scripts you own and trust. The app exposes a deliberately limited host API, but JavaScript code must still be treated as executable code.
 
 ## Safety
 - Do not fabricate video, ad, listening, or browsing time.
