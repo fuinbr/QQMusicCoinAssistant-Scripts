@@ -16,6 +16,45 @@ Scripts run inside the Android app's embedded Apache Groovy 6.0.0 Android runtim
 - Re-snapshot the accessibility tree after every navigation or UI mutation.
 - On an ambiguous match, log diagnostics and stop rather than guessing.
 
+
+## Reusable JavaScript script kit
+
+The Android runtime executes JavaScript with Rhino ES6. The reusable helper library is at `lib/qq-script-kit.js`. It exposes:
+
+- `Action.clickText(["按钮文字", "备用文字"])`, `Action.clickId(resourceId)`, `Action.clickAt(x, y)`, `Action.back()`, `Action.scroll("down")`
+- `Page.define("页面名", profile)`, `Page.is("页面名")`, `Page.hasText("文字")`, `Page.hasAllText([...])`, `Page.hasAnyText([...])`
+- `Page.capture("采集说明")` logs package/activity/text/resource-id features; `Page.dump("标签")` exports the full accessibility tree.
+- `Wait.seconds(5)`, `Wait.page("页面名", timeoutMs)`, `Wait.text("文字", timeoutMs)`
+- `Flow.step("步骤名", fn)` and `Flow.sub("子流程名", fn)`
+
+The helper is intentionally a copy-in library: because the runtime currently evaluates one selected JavaScript entrypoint and does not provide a module loader, copy the contents of `lib/qq-script-kit.js` to the top of a demo or task script before running it. The examples below are templates, not manifest entries.
+
+### Examples
+
+- `examples/01-main-and-subflows.js`: main flow plus reusable subflows, navigation, page checks, waits and one-task processing.
+- `examples/02-page-feature-branch.js`: capture current page features and branch with if/else based on page profiles.
+- `examples/03-list-loop-and-retry.js`: guarded list scan, finite loop, scrolling and page revalidation.
+
+### Page profile format
+
+```javascript
+Page.define("金币中心", {
+    package: "com.tencent.qqmusic",
+    activityContains: "Activity",       // optional
+    allText: ["金币中心"],               // every item must exist
+    anyText: ["看视频领金币", "赚金币"],  // at least one must exist
+    anyResourceIds: ["com.tencent.qqmusic:id/example"],
+    hitText: ["金币中心", "赚金币"],
+    minTextHits: 2
+});
+
+if (Page.is("金币中心")) {
+    Action.clickText(["看视频领金币", "去看视频"]);
+}
+```
+
+Use the current page capture output to choose stable text and resource IDs. Avoid relying on the full `signature` hash for page identity because dynamic counters, ads, and list contents can change it. A profile should use a combination of package, stable activity fragments, visible text, and resource IDs. Every navigation/action must be followed by a fresh snapshot/page check. Click helpers refuse ambiguous matches instead of guessing.
+
 ## Development
 Edit scripts in this repository. The Android app checks `manifest.json`, downloads the selected channel, verifies SHA-256 hashes, and caches the last known-good version locally. In the app, select a downloaded script and tap **Run selected script**; use **Stop current script** to send a cooperative cancellation request. A script that loops without calling the host APIs may not respond to stop.
 
