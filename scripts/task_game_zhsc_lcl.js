@@ -50,7 +50,7 @@
     }
 
     function closeQQInnerPage() {
-        var d = Action.click("ggx");
+        var d = Action.click("ggx",true);
         if(d)
             return;
         log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
@@ -69,8 +69,8 @@
             }
         }
 
-        // 只在 QQ 音乐前台寻找入口；Action.clickText 会拒绝有歧义的匹配。
-        var clicked = Action.click("yx15");
+        // 控件命名调用：浏览15秒广告[召唤神宠]
+        var clicked = action.click("浏览15秒广告[召唤神宠]", true);
         if (!clicked) {
             log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
             if (!device.wait(CONFIG.retrySeconds * 1000)) break;
