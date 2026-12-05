@@ -1,5 +1,5 @@
 /*
- * TaskPilot 喂养
+ * TaskPilot 喂养，缺任务完成暂停。
  *
  */
 
