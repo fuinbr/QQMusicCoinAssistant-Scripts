@@ -57,7 +57,7 @@ Use the current page capture output to choose stable text and resource IDs. Avoi
 
 ## Shared Windows learning libraries
 
-Windows learning mode stores reusable controls in `control_library.json` and page recognition profiles in `page_library.json`. In the Windows script manager, use **Publish control/page libraries to GitHub** to merge and publish both files to `data/` in this repository. The operation requires a GitHub Fine-grained Token with Contents read/write access to this repository.
+Windows learning mode stores reusable controls in `control_library.json` and page recognition profiles in `page_library.json`. In the Windows page-library tab (or script manager), use **Publish control/page libraries to GitHub** to merge and publish both files to `data/` in this repository. The operation requires a GitHub Fine-grained Token with Contents read/write access to this repository.
 
 The Android and Windows **Update scripts** actions download these shared JSON libraries together with the JavaScript runtime kit and task scripts. Each client caches the downloaded resources locally for offline use. Windows local records override records with the same `key`; other records already published to GitHub are preserved.
 
