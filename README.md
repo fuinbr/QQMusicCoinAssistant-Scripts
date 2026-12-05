@@ -55,6 +55,12 @@ if (Page.is("金币中心")) {
 
 Use the current page capture output to choose stable text and resource IDs. Avoid relying on the full `signature` hash for page identity because dynamic counters, ads, and list contents can change it. A profile should use a combination of package, stable activity fragments, visible text, and resource IDs. Every navigation/action must be followed by a fresh snapshot/page check. Click helpers refuse ambiguous matches instead of guessing.
 
+## Shared Windows learning libraries
+
+Windows learning mode stores reusable controls in `control_library.json` and page recognition profiles in `page_library.json`. In the Windows script manager, use **Publish control/page libraries to GitHub** to merge and publish both files to `data/` in this repository. The operation requires a GitHub Fine-grained Token with Contents read/write access to this repository.
+
+The Android and Windows **Update scripts** actions download these shared JSON libraries together with the JavaScript runtime kit and task scripts. Each client caches the downloaded resources locally for offline use. Windows local records override records with the same `key`; other records already published to GitHub are preserved.
+
 ## Development
 Edit scripts in this repository. The Android app checks `manifest.json`, downloads the selected channel, verifies SHA-256 hashes, and caches the last known-good version locally. In the app, select a downloaded script and tap **Run selected script**; use **Stop current script** to send a cooperative cancellation request. A script that loops without calling the host APIs may not respond to stop.
 
