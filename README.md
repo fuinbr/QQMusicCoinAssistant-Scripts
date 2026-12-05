@@ -76,3 +76,36 @@ Example entry:
 ```
 
 Only publish scripts you control and trust. SHA-256 verifies file integrity; it does not authenticate the repository publisher.
+
+
+## Add scripts directly on GitHub (no manual SHA-256)
+
+You can create or edit JavaScript files using GitHub's web editor. No local upload,
+terminal, or manual hash calculation is required.
+
+1. Create the script under `scripts/`, for example `scripts/daily-check.js`.
+2. Edit `manifest.json` in GitHub and add one object to the `scripts` array:
+
+   ```json
+   {
+     "id": "daily-check",
+     "name": "每日检查",
+     "description": "执行每日检查任务",
+     "entrypoint": "scripts/daily-check.js",
+     "version": "0.1.0"
+   }
+   ```
+
+   Do not add a `sha256` field. You may omit the `files` entry too.
+3. Commit the changes to `main`. GitHub Actions automatically calculates SHA-256
+   for every catalog script and rebuilds the script entries in `files`.
+4. Wait for **Generate script manifest hashes** to finish, then use **Update scripts**
+   in the Android app.
+
+The generator fails if an entrypoint is missing, a script ID is duplicated, or a path
+is invalid. SHA-256 is still generated and used by Android to detect corrupted or
+unexpected downloads; you simply no longer need to calculate it yourself.
+
+Scripts without a SHA-256 are accepted by the Android app as a compatibility fallback,
+but the recommended workflow is to let GitHub Actions generate the hash before updating
+the app.
