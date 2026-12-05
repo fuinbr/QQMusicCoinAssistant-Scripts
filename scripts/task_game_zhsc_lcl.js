@@ -15,14 +15,28 @@
 
     var CONFIG = {
         qqPackage: "com.tencent.qqmusic",
-        clickTexts: ["去完成", "立即查看", "看视频", "去浏览"], // 要循环点击的入口，按优先级尝试
-        closeTexts: ["关闭", "返回", "取消", "收起"],        // QQ 内部页面优先尝试的关闭/返回按钮
         staySeconds: 15,
         stayMinSeconds: 15,
         stayMaxSeconds: 18,
         retrySeconds: 2,
         maxRounds: 0 // 0 = 持续循环；可改成 1、5 等限制轮数
     };
+
+    var BTN={
+        ws : "喂食[召唤神宠]",
+        ll15mgg :"浏览15秒广告[召唤神宠]",
+        qq_gb_xzxq : "关闭[下载详情页]",
+        ljsx : "立即收下[召唤神宠]",
+        qq_gb_ggxq : "关闭[广告详情页]",
+        qq_djqll : "点击去浏览[广告详情页]"
+    }
+
+    var PAGE = {
+        qq_xzxq :"下载详情页[QQ音乐]",
+        qq_zhss : "召唤神兽[QQ音乐]",
+        qq_ggxq : "广告详情页[QQ音乐]",
+        qq_azxq : "安装详情页[QQ音乐]"
+    }
 
     var round = 0;
 
@@ -50,11 +64,15 @@
     }
 
     function closeQQInnerPage() {
-        var d = Action.click("ggx",true);
-        if(d)
+        if(Page.is(PAGE.qq_xzxq)){
+            Action.click(BTN.qq_gb_xzxq,true);
             return;
-        log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
-        return Action.back();
+        }else if(Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq)){
+            Action.click(BTN.qq_gb_ggxq,true);
+        }else{
+            log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
+            Action.back();
+        }
     }
 
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
