@@ -27,7 +27,8 @@
     var PAGE = {
         qq_xzxq :"下载详情页[QQ音乐]",
         qq_zhss : "召唤神兽[QQ音乐]",
-        qq_ggxq : "广告详情页[QQ音乐]"
+        qq_ggxq : "广告详情页[QQ音乐]",
+        qq_azxq : "安装详情页[QQ音乐]"
     }
 
     var round = 0;
@@ -60,7 +61,7 @@
         if(Page.is(PAGE.qq_xzxq)){
             Action.click(BTN.qq_gb_xzxq,true);
             return;
-        }else if(Page.is(PAGE.qq_ggxq)){
+        }else if(Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq)){
             Action.click(BTN.qq_gb_ggxq,true);
         }else{
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
@@ -114,7 +115,7 @@
                 // 控件库命名调用：关闭广告详情
                 action.click(BTN.qq_gb_ggxq);
 
-            } else if (page.is(PAGE.qq_xzxq)) {
+            } else if (page.is(PAGE.qq_xzxq) || page.is(PAGE.qq_azxq)) {
 
                 log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
                 if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
