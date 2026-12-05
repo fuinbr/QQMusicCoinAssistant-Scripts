@@ -130,7 +130,17 @@
                     returnToQQ();
                 }
             } else {
-                log.info("当前不是任务");
+                log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
+                if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
+                    log.warn("等待被停止请求中断，结束循环。");
+                    return;
+                }
+                log.info("没有识别到是什么页面，尝试关闭或返回。");
+                closeQQInnerPage();
+                // 操作后重新取前台包名，避免基于旧页面继续动作。
+                if (currentPackage() !== CONFIG.qqPackage) {
+                    returnToQQ();
+                }
             }
 
         } else {
