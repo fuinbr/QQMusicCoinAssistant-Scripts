@@ -10,7 +10,8 @@
       "name": "金币任务自动执行",
       "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
       "entrypoint": "scripts/task_hbrw.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "a02fdf8823ba2ad19b27a52f9074fe1c7c67b955ec36bfcfb7f2e1fc6dbfabcd"
     },
     {
       "id": "coin-task-inspector",
@@ -63,16 +64,12 @@
   ],
   "files": [
     {
-      "path": "scripts/main.js",
-      "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455"
-    },
-    {
       "path": "scripts/coin-page-scanner.js",
       "sha256": "87ff7e67fdbff4740926cfd74f0ca6f7c7e69c4115f3eed1d66d41d0e2f4c59e"
     },
     {
-      "path": "scripts/task-video-coin.js",
-      "sha256": "5dd0b394b40dc3de1c6840d4d23d2bad47e641ac6e968addeb9690f57b81483b"
+      "path": "scripts/demo-list-loop-and-retry.js",
+      "sha256": "65c539bcc651dcdd7906fb0917b04f4dd9f219fc6ab6993ed8bc79e0e2ad8188"
     },
     {
       "path": "scripts/demo-main-and-subflows.js",
@@ -83,8 +80,16 @@
       "sha256": "dc81a43b515d3998f62df168d8ed51d6f5824ddf20c3a42927bbcf5411fba49f"
     },
     {
-      "path": "scripts/demo-list-loop-and-retry.js",
-      "sha256": "65c539bcc651dcdd7906fb0917b04f4dd9f219fc6ab6993ed8bc79e0e2ad8188"
+      "path": "scripts/main.js",
+      "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455"
+    },
+    {
+      "path": "scripts/task-video-coin.js",
+      "sha256": "5dd0b394b40dc3de1c6840d4d23d2bad47e641ac6e968addeb9690f57b81483b"
+    },
+    {
+      "path": "scripts/task_hbrw.js",
+      "sha256": "a02fdf8823ba2ad19b27a52f9074fe1c7c67b955ec36bfcfb7f2e1fc6dbfabcd"
     },
     {
       "path": "lib/qq-script-kit.js"
