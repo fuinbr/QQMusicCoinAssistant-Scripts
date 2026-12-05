@@ -18,14 +18,16 @@
       "name": "召唤神龙领饲料",
       "description": "QQ音乐召唤神龙游戏，自动执行领饲料的任务。",
       "entrypoint": "scripts/task_game_zhsc_lcl.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     },
     {
       "id": "task_game_zhsc_ws",
       "name": "召唤神龙喂食",
       "description": "QQ音乐召唤神龙游戏，自动执行喂食任务。",
       "entrypoint": "scripts/task_game_zhsc_ws.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "97e2affbf0a1eab2f6c476a66081a9cf744ab7f0309ffb01c0f7087891b98bc1"
     },
     {
       "id": "coin-task-inspector",
@@ -100,6 +102,14 @@
     {
       "path": "scripts/task-video-coin.js",
       "sha256": "5dd0b394b40dc3de1c6840d4d23d2bad47e641ac6e968addeb9690f57b81483b"
+    },
+    {
+      "path": "scripts/task_game_zhsc_lcl.js",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "scripts/task_game_zhsc_ws.js",
+      "sha256": "97e2affbf0a1eab2f6c476a66081a9cf744ab7f0309ffb01c0f7087891b98bc1"
     },
     {
       "path": "scripts/task_hbrw.js",
