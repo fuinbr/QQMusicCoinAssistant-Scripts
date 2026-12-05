@@ -15,20 +15,22 @@
         maxRounds: 0 // 0 = 持续循环；可改成 1、5 等限制轮数
     };
 
-    var BTN={
-        ws : "喂食[召唤神宠]",
-        ll15mgg :"浏览15秒广告2[召唤神宠]",
-        qq_gb_xzxq : "关闭[下载详情页]",
-        ljsx : "立即收下[召唤神宠]",
-        qq_gb_ggxq : "关闭[广告详情页]",
-        qq_djqll : "点击去浏览[广告详情页]"
+    var BTN = {
+        ws: "喂食[召唤神宠]",
+        ll15mgg: "浏览15秒广告2[召唤神宠]",
+        qq_gb_xzxq: "关闭[下载详情页]",
+        ljsx: "立即收下[召唤神宠]",
+        qq_gb_ggxq: "关闭[广告详情页]",
+        qq_djqll: "点击去浏览[广告详情页]",
+        sj_ljsx: "升级立即收下[召唤神宠]"
     }
 
     var PAGE = {
-        qq_xzxq :"下载详情页[QQ音乐]",
-        qq_zhss : "召唤神兽[QQ音乐]",
-        qq_ggxq : "广告详情页[QQ音乐]",
-        qq_azxq : "安装详情页[QQ音乐]"
+        qq_xzxq: "下载详情页[QQ音乐]",
+        qq_zhss: "召唤神兽[QQ音乐]",
+        qq_ggxq: "广告详情页[QQ音乐]",
+        qq_azxq: "安装详情页[QQ音乐]",
+        qq_weblx: "WEB浏览页[QQ音乐]"
     }
 
     var round = 0;
@@ -58,18 +60,18 @@
     }
 
     function closeQQInnerPage() {
-        if(Page.is(PAGE.qq_xzxq)){
-            Action.click(BTN.qq_gb_xzxq,true);
+        if (Page.is(PAGE.qq_xzxq)) {
+            Action.click(BTN.qq_gb_xzxq, true);
             return;
-        }else if(Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq)){
-            Action.click(BTN.qq_gb_ggxq,true);
-        }else{
+        } else if (Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq) || Page.is(PAGE.qq_weblx)) {
+            Action.click(BTN.qq_gb_ggxq, true);
+        } else {
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
-        Action.back();
+            Action.back();
         }
     }
 
-    function kgg(){
+    function kgg() {
         var pkg = currentPackage();
         log.info("15 秒后当前包名：" + pkg);
 
@@ -110,12 +112,12 @@
 
                 Action.wait(3000)
                 log.info("任务完成，返回QQ主页面");
-                    
+
 
                 // 控件库命名调用：关闭广告详情
                 action.click(BTN.qq_gb_ggxq);
 
-            } else if (page.is(PAGE.qq_xzxq) || page.is(PAGE.qq_azxq)) {
+            } else if (page.is(PAGE.qq_xzxq) || page.is(PAGE.qq_azxq) || page.is(PAGE.qq_weblx)) {
 
                 log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
                 if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
@@ -133,25 +135,25 @@
 
         } else {
             log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
-                if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
-                    log.warn("等待被停止请求中断，结束循环。");
-                    return;
-                }
+            if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
+                log.warn("等待被停止请求中断，结束循环。");
+                return;
+            }
 
-                var pkg = currentPackage();
-                log.info("15 秒后当前包名：" + pkg);
+            var pkg = currentPackage();
+            log.info("15 秒后当前包名：" + pkg);
 
-                if (pkg === CONFIG.qqPackage) {
-                    log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
-                    closeQQInnerPage();
-                    // 操作后重新取前台包名，避免基于旧页面继续动作。
-                    if (currentPackage() !== CONFIG.qqPackage) {
-                        returnToQQ();
-                    }
-                } else {
-                    // 外部 App 已接管前台：把 QQ 音乐重新切到前台。
+            if (pkg === CONFIG.qqPackage) {
+                log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
+                closeQQInnerPage();
+                // 操作后重新取前台包名，避免基于旧页面继续动作。
+                if (currentPackage() !== CONFIG.qqPackage) {
                     returnToQQ();
                 }
+            } else {
+                // 外部 App 已接管前台：把 QQ 音乐重新切到前台。
+                returnToQQ();
+            }
 
         }
     }
@@ -160,54 +162,63 @@
         round++;
         log.info("========== 循环第 " + round + " 轮 ==========");
         var flag = 0; //1 表示喂食，2表示浏览15秒 ，3 接受
-        if(page.is(PAGE.qq_zhss)){ 
+        if (page.is(PAGE.qq_zhss)) {
             //不清楚当前页面处于什么状态，先点击浏览15秒广告，不会误触。
-            if(!Action.click(BTN.ll15mgg,true)){
-                if(!Action.click(BTN.ljsx,true)){
-                    if(!Action.click(BTN.ws,true)){
+            if (!Action.click(BTN.ll15mgg, true)) {
+                if (!Action.click(BTN.ljsx, true)) {
+                    if (!Action.click(BTN.ws, true)) {
                         log.info("最终得到是需要喂养。");
                     }
-                }else{
+                } else {
                     log.info("点击了立即收下按钮");
                 }
-            }else{
+            } else {
                 //log.info("点击了浏览15秒广告按钮");
                 Action.wait(2000);
-                if(page.is(PAGE.qq_zhss)){
-                    if(Action.click(BTN.ljsx,true)){
+                if (page.is(PAGE.qq_zhss)) {
+                    if (Action.click(BTN.ljsx, true)) {
                         Action.wait(2000);
-                        if(page.is(PAGE.qq_zhss)){
-                            Action.click(BTN.ws,true);
-                            log.info("点击了喂食按钮"); 
-                            flag = 1;
-                        }else{
+                        if (page.is(PAGE.qq_zhss)) {
+                            if (Action.click(BTN.sj_ljsx, true)) {
+                                Action.wait(2000);
+                                if (page.is(PAGE.qq_zhss)) {
+                                    Action.click(BTN.ws, true);
+                                    log.info("点击了喂食按钮");
+                                    flag = 1;
+                                } else {
+                                    flag = 3;
+                                }
+                            } else {
+                                flag = 3;
+                            }
+                        } else {
                             flag = 3;
                             log.info("点击了立即收下按钮");
                         }
-                        
-                    }else{
-                        if(Action.click(BTN.ws,true)){
-                            log.info("点击了喂食按钮"); 
+
+                    } else {
+                        if (Action.click(BTN.ws, true)) {
+                            log.info("点击了喂食按钮");
                             flag = 1;
                         }
                     }
-                }else{
+                } else {
                     log.info("点击了浏览15秒广告按钮");
                     flag = 2;
                 }
             }
-            
+
         } else {
             returnToQQ();
         }
 
-        if(flag == 1){
+        if (flag == 1) {
             log.info("喂食完成，等待5秒福袋降落");
             Action.wait(5000);
-        }else if(flag == 2){
+        } else if (flag == 2) {
             kgg();
-        }else if(flag == 3){
-            
+        } else if (flag == 3) {
+
         }
 
 
