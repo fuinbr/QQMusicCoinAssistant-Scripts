@@ -69,8 +69,7 @@ Example entry:
   "id": "video-task",
   "name": "看视频任务",
   "description": "看视频任务流程",
-  "entrypoint": "scripts/video-task.groovy",
-  "sha256": "<64-character SHA-256>",
+  "entrypoint": "scripts/video-task.js",
   "version": "0.1.0"
 }
 ```
