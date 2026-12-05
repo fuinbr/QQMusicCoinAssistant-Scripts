@@ -32,30 +32,6 @@
   ],
   "files": [
     {
-      "path": "scripts/coin-page-scanner.js",
-      "sha256": "87ff7e67fdbff4740926cfd74f0ca6f7c7e69c4115f3eed1d66d41d0e2f4c59e"
-    },
-    {
-      "path": "scripts/demo-list-loop-and-retry.js",
-      "sha256": "65c539bcc651dcdd7906fb0917b04f4dd9f219fc6ab6993ed8bc79e0e2ad8188"
-    },
-    {
-      "path": "scripts/demo-main-and-subflows.js",
-      "sha256": "f566d329451bbfdbb8725fba1ed8396d29ec770694889c2e5a846bf0f5cd4784"
-    },
-    {
-      "path": "scripts/demo-page-feature-branch.js",
-      "sha256": "dc81a43b515d3998f62df168d8ed51d6f5824ddf20c3a42927bbcf5411fba49f"
-    },
-    {
-      "path": "scripts/main.js",
-      "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455"
-    },
-    {
-      "path": "scripts/task-video-coin.js",
-      "sha256": "5dd0b394b40dc3de1c6840d4d23d2bad47e641ac6e968addeb9690f57b81483b"
-    },
-    {
       "path": "scripts/task_game_zhsc_lcl.js",
       "sha256": "224db1e073d7c372a3c5546b192b67b7f0c7fde96df66ebf561e0002021f6990"
     },
