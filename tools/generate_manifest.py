@@ -23,7 +23,7 @@ def main():
         seen_ids.add(script_id)
         if not isinstance(path, str) or not path.startswith("scripts/") or ".." in Path(path).parts:
             raise SystemExit(f"Invalid script entrypoint: {path!r}")
-        if Path(path).suffix.lower() not in {".js", ".groovy"}:
+        if Path(path).suffix.lower() not in {".js"}:
             raise SystemExit(f"Unsupported script type: {path}")
         file_path = ROOT / path
         if not file_path.is_file():
