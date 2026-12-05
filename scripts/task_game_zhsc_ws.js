@@ -15,6 +15,21 @@
         maxRounds: 0 // 0 = 持续循环；可改成 1、5 等限制轮数
     };
 
+    var BTN={
+        ws : "喂食[召唤神宠]",
+        ll15mgg :"浏览15秒广告[召唤神宠]",
+        qq_gb_xzxq : "关闭[下载详情页]",
+        ljsx : "立即收下[召唤神宠]",
+        qq_gb_ggxq : "关闭[广告详情页]",
+        qq_djqll : "点击去浏览[广告详情页]"
+    }
+
+    var PAGE = {
+        qq_xzxq :"下载详情页[QQ音乐]",
+        qq_zhss : "召唤神兽[QQ音乐]",
+        qq_ggxq : "广告详情页[QQ音乐]"
+    }
+
     var round = 0;
 
     function currentPackage() {
@@ -24,6 +39,7 @@
             log.error("读取当前应用包名失败：" + e);
             return "";
         }
+
     }
 
     function returnToQQ() {
@@ -41,70 +57,38 @@
     }
 
     function closeQQInnerPage() {
-        var d = Action.click("视频关闭");
-        if (d)
+        if(Page.is(PAGE.qq_xzxq)){
+            Action.click(BTN.qq_gb_xzxq,true);
             return;
-        log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
-        return Action.back();
+        }else if(Page.is(PAGE.qq_ggxq)){
+            Action.click(BTN.qq_gb_ggxq,true);
+        }else{
+            log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
+        Action.back();
+        }
     }
 
-    while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
-        round++;
-
-
-
-
-
-
-        log.info("========== 循环第 " + round + " 轮 ==========");
-
-        // 每轮开始先确认仍在 QQ 音乐，避免在其他 App 中误点同名按钮。
-        if (currentPackage() !== CONFIG.qqPackage) {
-            if (!returnToQQ()) {
-                if (!device.wait(CONFIG.retrySeconds * 1000)) break;
-                continue;
-            }
-        }
-
-
-        // 控件库命名调用：喂食
-
-        var clicked = action.click("喂食");
-        if (!clicked) {
-            log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
-            if (!device.wait(CONFIG.retrySeconds * 1000)) break;
-            continue;
-        }
-
-
-        //var pkg = currentPackage();
-        log.info("等待4秒，显示天降福袋");
-        if (!device.wait(6000)) break;
-        // 控件库命名调用：浏览15秒广告
-        action.click("浏览15秒广告");
-        if (!device.wait(3000)) break;
-
-
-
+    function kgg(){
         var pkg = currentPackage();
         log.info("15 秒后当前包名：" + pkg);
 
         if (pkg === CONFIG.qqPackage) {
             log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
-            if (page.is("广告详情页")) {
-                if (!device.wait(CONFIG.retrySeconds * 1000)) break;
+            if (page.is(PAGE.qq_ggxq)) {
+
+                if (!device.wait(CONFIG.retrySeconds * 1000)) return;
                 // 控件库命名调用：视频任务详情关闭
-                action.click("视频任务详情关闭");
-                if (!device.wait(CONFIG.retrySeconds * 1000)) break;
+                action.click(BTN.qq_gb_ggxq);
+                if (!device.wait(CONFIG.retrySeconds * 1000)) return;
 
                 // 控件库命名调用：点击需浏览
-                action.click("点击需浏览");
+                action.click(BTN.qq_djqll);
 
 
                 log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
                 if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
                     log.warn("等待被停止请求中断，结束循环。");
-                    break;
+                    return;
                 }
 
                 var pkg = currentPackage();
@@ -123,20 +107,19 @@
                 }
 
 
-                  device.wait(3000)
-                    log.info("任务完成，返回QQ主页面");
+                Action.wait(3000)
+                log.info("任务完成，返回QQ主页面");
                     
 
-                    // 控件库命名调用：关闭广告详情
-                    action.click("关闭广告详情");
+                // 控件库命名调用：关闭广告详情
+                action.click(BTN.qq_gb_ggxq);
 
-
-            } else if (page.is("下载页")) {
+            } else if (page.is(PAGE.qq_xzxq)) {
 
                 log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
                 if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
                     log.warn("等待被停止请求中断，结束循环。");
-                    break;
+                    return;
                 }
                 closeQQInnerPage();
                 // 操作后重新取前台包名，避免基于旧页面继续动作。
@@ -145,22 +128,13 @@
                 }
             } else {
                 log.info("当前不是任务");
-                continue;
             }
-
-
-
-
-
-
-
-
 
         } else {
             log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
                 if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
                     log.warn("等待被停止请求中断，结束循环。");
-                    break;
+                    return;
                 }
 
                 var pkg = currentPackage();
@@ -179,17 +153,61 @@
                 }
 
         }
+    }
 
+    while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
+        round++;
+        log.info("========== 循环第 " + round + " 轮 ==========");
+        var flag = 0; //1 表示喂食，2表示浏览15秒 ，3 接受
+        if(page.is(PAGE.qq_zhss)){ 
+            //不清楚当前页面处于什么状态，先点击浏览15秒广告，不会误触。
+            if(!Action.click(BTN.ll15mgg,true)){
+                if(!Action.click(BTN.ljsx,true)){
+                    if(!Action.click(BTN.ws,true)){
+                        log.info("最终得到是需要喂养。");
+                    }
+                }else{
+                    log.info("点击了立即收下按钮");
+                }
+            }else{
+                //log.info("点击了浏览15秒广告按钮");
+                Action.wait(2000);
+                if(page.is(PAGE.qq_zhss)){
+                    if(Action.click(BTN.ljsx,true)){
+                        Action.wait(2000);
+                        if(page.is(PAGE.qq_zhss)){
+                            Action.click(BTN.ws,true);
+                            log.info("点击了喂食按钮"); 
+                            flag = 1;
+                        }else{
+                            flag = 3;
+                            log.info("点击了立即收下按钮");
+                        }
+                        
+                    }else{
+                        if(Action.click(BTN.ws,true)){
+                            log.info("点击了喂食按钮"); 
+                            flag = 1;
+                        }
+                    }
+                }else{
+                    log.info("点击了浏览15秒广告按钮");
+                    flag = 2;
+                }
+            }
+            
+        } else {
+            returnToQQ();
+        }
 
-        device.wait(3000)
-
-        // 控件库命名调用：立即收下
-        action.click("立即收下");
-        log.info("总任务完成，返回QQ游戏页");
-
-
-        // 控件库命名调用：关闭广告详情
-        //action.click("关闭广告详情");
+        if(flag == 1){
+            log.info("喂食完成，等待5秒福袋降落");
+            Action.wait(5000);
+        }else if(flag == 2){
+            kgg();
+        }else if(flag == 3){
+            
+        }
 
 
         if (!device.wait(4000)) break;
