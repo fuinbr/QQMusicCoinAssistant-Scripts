@@ -8,7 +8,7 @@
     {
       "id": "task_hbrw",
       "name": "金币任务自动执行",
-      "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
+      "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
       "version": "0.1.0",
       "sha256": "a02fdf8823ba2ad19b27a52f9074fe1c7c67b955ec36bfcfb7f2e1fc6dbfabcd"
@@ -28,54 +28,6 @@
       "entrypoint": "scripts/task_game_zhsc_ws.js",
       "version": "0.1.0",
       "sha256": "97e2affbf0a1eab2f6c476a66081a9cf744ab7f0309ffb01c0f7087891b98bc1"
-    },
-    {
-      "id": "coin-task-inspector",
-      "name": "金币任务自动执行",
-      "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
-      "entrypoint": "scripts/main.js",
-      "sha256": "314b4ff5ab5c0c50bd921ed9469fb3da910d4d65f968490ce11f9f0732b81455",
-      "version": "0.3.0"
-    },
-    {
-      "id": "coin-page-scanner",
-      "name": "金币页面结构扫描（只读）",
-      "description": "扫描当前 QQ 音乐页面的文本、控件 resource-id、可点击状态及可点击父节点；只采集不点击，适合电脑端调试任务入口。",
-      "entrypoint": "scripts/coin-page-scanner.js",
-      "sha256": "87ff7e67fdbff4740926cfd74f0ca6f7c7e69c4115f3eed1d66d41d0e2f4c59e",
-      "version": "0.1.0"
-    },
-    {
-      "id": "coin-video-task",
-      "name": "看视频领金币（单任务）",
-      "description": "只执行一个看视频领金币任务；识别视频播放页，等待真实播放，返回金币中心并核验奖励及浏览5秒奖励。不处理其他任务。",
-      "entrypoint": "scripts/task-video-coin.js",
-      "sha256": "5dd0b394b40dc3de1c6840d4d23d2bad47e641ac6e968addeb9690f57b81483b",
-      "version": "0.1.0"
-    },
-    {
-      "id": "demo-main-subflows",
-      "name": "主流程与子流程 Demo",
-      "description": "演示首页导航、页面判断、等待及可复用子流程",
-      "entrypoint": "scripts/demo-main-and-subflows.js",
-      "sha256": "f566d329451bbfdbb8725fba1ed8396d29ec770694889c2e5a846bf0f5cd4784",
-      "version": "0.1.0"
-    },
-    {
-      "id": "demo-page-feature-branch",
-      "name": "页面特征与分支 Demo",
-      "description": "演示采集页面特征及 if/else 页面识别分支",
-      "entrypoint": "scripts/demo-page-feature-branch.js",
-      "sha256": "dc81a43b515d3998f62df168d8ed51d6f5824ddf20c3a42927bbcf5411fba49f",
-      "version": "0.1.0"
-    },
-    {
-      "id": "demo-list-loop",
-      "name": "列表循环与重试 Demo",
-      "description": "演示页面确认、列表扫描、有限循环、滚动及重新识别",
-      "entrypoint": "scripts/demo-list-loop-and-retry.js",
-      "sha256": "65c539bcc651dcdd7906fb0917b04f4dd9f219fc6ab6993ed8bc79e0e2ad8188",
-      "version": "0.1.0"
     }
   ],
   "files": [
