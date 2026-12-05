@@ -6,6 +6,13 @@
   "entrypoint": "scripts/main.js",
   "scripts": [
     {
+      "id": "task_hbrw",
+      "name": "金币任务自动执行",
+      "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
+      "entrypoint": "scripts/task_hbrw.js",
+      "version": "0.1.0"
+    },
+    {
       "id": "coin-task-inspector",
       "name": "金币任务自动执行",
       "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
