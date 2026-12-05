@@ -219,7 +219,20 @@
             }
 
         } else {
-            returnToQQ();
+            var pkg = currentPackage();
+            log.info("15 秒后当前包名：" + pkg);
+
+            if (pkg === CONFIG.qqPackage) {
+                log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
+                closeQQInnerPage();
+                // 操作后重新取前台包名，避免基于旧页面继续动作。
+                if (currentPackage() !== CONFIG.qqPackage) {
+                    returnToQQ();
+                }
+            } else {
+                // 外部 App 已接管前台：把 QQ 音乐重新切到前台。
+                returnToQQ();
+            }
         }
 
         if (flag == 1) {
