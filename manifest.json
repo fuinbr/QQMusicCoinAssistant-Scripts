@@ -14,6 +14,20 @@
       "sha256": "a02fdf8823ba2ad19b27a52f9074fe1c7c67b955ec36bfcfb7f2e1fc6dbfabcd"
     },
     {
+      "id": "task_game_zhsc_lcl",
+      "name": "召唤神龙领饲料",
+      "description": "QQ音乐召唤神龙游戏，自动执行领饲料的任务。",
+      "entrypoint": "scripts/task_game_zhsc_lcl.js",
+      "version": "0.1.0"
+    },
+    {
+      "id": "task_game_zhsc_ws",
+      "name": "召唤神龙喂食",
+      "description": "QQ音乐召唤神龙游戏，自动执行喂食任务。",
+      "entrypoint": "scripts/task_game_zhsc_ws.js",
+      "version": "0.1.0"
+    },
+    {
       "id": "coin-task-inspector",
       "name": "金币任务自动执行",
       "description": "自动进入 QQ 音乐金币中心，执行看视频任务，处理外部广告或内部 WebView，领取浏览5秒奖励，并继续下一个看视频任务；遇到页面识别歧义会停止并导出诊断树。",
