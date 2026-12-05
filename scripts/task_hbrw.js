@@ -1,17 +1,11 @@
 /*
- * TaskPilot 示例：循环点击入口 -> 等待 15 秒 -> 判断是否跳出 QQ 音乐
- *
- * 使用前：先加载最新 lib/qq-script-kit.js。
- * 修改 CONFIG.clickTexts 为你要循环点击的按钮文字。
- *
- * 说明：
- * - 当前包名仍是 QQ 音乐：视为 QQ 内部页面（包括 QQ 内 WebView），优先点关闭/返回按钮；找不到或无法唯一定位时执行系统返回。
- * - 当前包名不是 QQ 音乐：调用 app.launch(QQ_PACKAGE) 将 QQ 音乐重新切到前台。
- * - 当前 Android API 只开放 app.launch("com.tencent.qqmusic")，没有强制结束任意第三方 App 进程的接口。
+ * TaskPilot 金币中心 看视频任务
  */
+
 
 (function () {
     "use strict";
+
 
     var CONFIG = {
         qqPackage: "com.tencent.qqmusic",
@@ -22,7 +16,34 @@
         maxRounds: 0 // 0 = 持续循环；可改成 1、5 等限制轮数
     };
 
+     var BTN = {
+        ws: "喂食[召唤神宠]",
+        ll15mgg: "浏览15秒广告2[召唤神宠]",
+        qq_gb_xzxq: "关闭[下载详情页]",
+        ljsx: "立即收下[召唤神宠]",
+        qq_gb_ggxq: "关闭[广告详情页]",
+        qq_djqll: "点击去浏览[广告详情页]",
+        sj_ljsx: "升级立即收下[召唤神宠]",
+        qq_jbzx_kgg5m: "浮窗任务-观看5秒广告[金币中心]",
+        qq_jbzx_kspljb: "看视频领取金币[金币中心]",
+        qq_jbzx_llgg100:"浮窗任务-浏览广告100[金币中心]",
+    }
+
+    var PAGE = {
+        qq_xzxq: "下载详情页[QQ音乐]",
+        qq_zhss: "召唤神兽[QQ音乐]",
+        qq_ggxq: "广告详情页[QQ音乐]",
+        qq_azxq: "安装详情页[QQ音乐]",
+        qq_weblx: "WEB浏览页[QQ音乐]",
+        qq_jbzx: "金币中心[QQ音乐]",
+        qq_jbzx_fc: "金币中心-浮窗任务[QQ音乐]",
+        qq_jbzx_fc_llgg100:"金币中心-浮窗任务-浏览广告100[QQ音乐]",
+        qq_jbzx_gkxyt: "金币中心-浮窗任务-观看下一条[QQ音乐]",
+        qq_ggksp: "广告看视频页[QQ音乐]"
+    }
+
     var round = 0;
+
 
     function currentPackage() {
         try {
@@ -32,6 +53,7 @@
             return "";
         }
     }
+
 
     function returnToQQ() {
         log.warn("检测到已离开 QQ 音乐，当前包名=" + currentPackage());
@@ -47,25 +69,34 @@
         return true;
     }
 
+
     function closeQQInnerPage() {
-        var d = Action.click("视频关闭");
-        if(d)
+        if (Page.is(PAGE.qq_xzxq)) {
+            Action.click(BTN.qq_gb_xzxq, true);
             return;
-        log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
-        return Action.back();
+        } else if (Page.is(PAGE.qq_ggksp) || Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq) || Page.is(PAGE.qq_weblx)) {
+            Action.click(BTN.qq_gb_ggxq, true);
+        } else {
+            log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
+            Action.back();
+        }
     }
+
 
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
 
+
         var gk = false;
 
-        if(Page.is("弹框5秒小任务")){
+
+        if(Page.is(PAGE.qq_jbzx_fc)){
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
             device.wait(1000);
-            Action.click("看广告5秒");
+            Action.click(BTN.qq_jbzx_kgg5m,true);
             if (!device.wait(CONFIG.retrySeconds * 1000)) break;
+
 
 
             log.info("入口已点击，随机等待 5~8 秒。");
@@ -74,8 +105,10 @@
                 break;
             }
 
+
              var pkg = currentPackage();
              log.info("5 秒后当前包名：" + pkg);
+
 
             if (pkg === CONFIG.qqPackage) {
                 log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
@@ -89,16 +122,19 @@
                 returnToQQ();
             }
 
+
             gk =false;
+
 
             if (!device.wait(4000)) break;
             continue;
-        }else if(page.is("观看下一条")){
+        }else if(page.is(PAGE.qq_jbzx_gkxyt)){
             device.wait(1000);
             gk = true;
             // 控件库命名调用：观看下一条
-            action.click("观看下一条");
+            action.click("观看下一条",true);
             //Action.click("看广告5秒");
+
 
             if (!device.wait(4000)) break;
             continue;
@@ -108,7 +144,9 @@
 
 
 
+
         log.info("========== 循环第 " + round + " 轮 ==========");
+
 
         // 每轮开始先确认仍在 QQ 音乐，避免在其他 App 中误点同名按钮。
         if (currentPackage() !== CONFIG.qqPackage) {
@@ -118,9 +156,10 @@
             }
         }
 
+
         if(!gk){
             // 只在 QQ 音乐前台寻找入口；Action.clickText 会拒绝有歧义的匹配。
-            var clicked = Action.click("看视频");
+            var clicked = Action.click(BTN.qq_jbzx_kspljb, true);
             if (!clicked) {
                 log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
                 if (!device.wait(CONFIG.retrySeconds * 1000)) break;
@@ -128,22 +167,28 @@
             }
         }
 
+
         var pkg = currentPackage();
         
         
         log.info("等待3秒，点击详情区域"+pkg);
 
+
         //device.wait(3000);
+
 
         //action.click("看视频1");
 
+
         if (!device.wait(CONFIG.retrySeconds * 1000)) break;
         // 控件库命名调用：视频任务详情关闭
-        action.click("视频任务详情关闭");
+        action.click(BTN.qq_gb_ggxq,true);
         if (!device.wait(CONFIG.retrySeconds * 1000)) break;
 
+
         // 控件库命名调用：点击需浏览
-        action.click("点击需浏览");
+        action.click(BTN.qq_djqll,true );
+
 
 
         log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
@@ -152,8 +197,10 @@
             break;
         }
 
+
         var pkg = currentPackage();
         log.info("15 秒后当前包名：" + pkg);
+
 
         if (pkg === CONFIG.qqPackage) {
             log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
@@ -168,16 +215,20 @@
         }
 
 
+
         device.wait(3000)
         log.info("任务完成，返回QQ主页面");
         
 
+
         // 控件库命名调用：关闭广告详情
-        action.click("关闭广告详情");
+        action.click(BTN.qq_gb_ggxq,true);
+
 
 
         if (!device.wait(4000)) break;
     }
+
 
     log.info("循环脚本结束，共执行轮数：" + round);
 }());
