@@ -1519,7 +1519,7 @@
         "description": "",
         "className": "android.widget.Image",
         "package": "com.tencent.qqmusic",
-        "windowId": 11377,
+        "windowId": 12026,
         "clickable": false,
         "longClickable": false,
         "scrollable": false,
@@ -1554,7 +1554,7 @@
         "description": "",
         "className": "android.widget.RelativeLayout",
         "package": "com.tencent.qqmusic",
-        "windowId": 11377,
+        "windowId": 12026,
         "clickable": true,
         "longClickable": false,
         "scrollable": false,
@@ -1589,8 +1589,8 @@
       "condition": {},
       "device": "GEY6R20827002427",
       "source": "android_accessibility_service",
-      "tapX": 541,
-      "tapY": 1154,
+      "tapX": 354,
+      "tapY": 2202,
       "tapSource": "windows_screenshot_selection"
     },
     {
