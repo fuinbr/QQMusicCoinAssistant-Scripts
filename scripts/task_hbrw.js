@@ -27,6 +27,7 @@
         qq_jbzx_kgg5m: "浮窗任务-观看5秒广告[金币中心]",
         qq_jbzx_kspljb: "看视频领取金币[金币中心]",
         qq_jbzx_llgg100:"浮窗任务-浏览广告100[金币中心]",
+        qq_jbzx_gkxyt:"浮窗提示-观看下一条[金币中心]"
     }
 
     var PAGE = {
@@ -132,7 +133,7 @@
             device.wait(1000);
             gk = true;
             // 控件库命名调用：观看下一条
-            action.click("观看下一条",true);
+            action.click(BTN.qq_jbzx_gkxyt,true);
             //Action.click("看广告5秒");
 
 
