@@ -1719,27 +1719,29 @@
       "clickable": true,
       "enabled": true,
       "bounds": [
-        108,
-        85,
-        228,
-        205
+        0,
+        78,
+        144,
+        222
       ],
       "tapScreenWidth": 1080,
       "tapScreenHeight": 2400,
       "tapRotation": 0,
       "ancestorPath": [
+        "android.widget.FrameLayout",
+        "android.widget.ScrollView",
         "android.widget.FrameLayout"
       ],
       "ancestorNodes": [],
       "matchedNode": {
-        "index": 2,
-        "parentIndex": 0,
+        "index": 3,
+        "parentIndex": 2,
         "text": "",
         "resourceId": "",
         "description": "",
         "className": "android.widget.ImageView",
         "package": "com.tencent.qqmusic",
-        "windowId": 11383,
+        "windowId": 12100,
         "clickable": true,
         "longClickable": false,
         "scrollable": false,
@@ -1763,18 +1765,18 @@
         ],
         "enabled": true,
         "visible": true,
-        "depth": 1,
-        "bounds": "[108,85,228,205]"
+        "depth": 3,
+        "bounds": "[0,78,144,222]"
       },
       "targetNode": {
-        "index": 2,
-        "parentIndex": 0,
+        "index": 3,
+        "parentIndex": 2,
         "text": "",
         "resourceId": "",
         "description": "",
         "className": "android.widget.ImageView",
         "package": "com.tencent.qqmusic",
-        "windowId": 11383,
+        "windowId": 12100,
         "clickable": true,
         "longClickable": false,
         "scrollable": false,
@@ -1798,8 +1800,8 @@
         ],
         "enabled": true,
         "visible": true,
-        "depth": 1,
-        "bounds": "[108,85,228,205]"
+        "depth": 3,
+        "bounds": "[0,78,144,222]"
       },
       "label": "android.widget.ImageView",
       "ocrText": "",
@@ -1809,8 +1811,8 @@
       "condition": {},
       "device": "GEY6R20827002427",
       "source": "android_accessibility_service",
-      "tapX": 167,
-      "tapY": 132,
+      "tapX": 68,
+      "tapY": 149,
       "tapSource": "windows_screenshot_selection"
     },
     {
