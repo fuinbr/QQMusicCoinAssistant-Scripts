@@ -1,13 +1,5 @@
 /*
- * TaskPilot 示例：循环点击入口 -> 等待 15 秒 -> 判断是否跳出 QQ 音乐
- *
- * 使用前：先加载最新 lib/qq-script-kit.js。
- * 修改 CONFIG.clickTexts 为你要循环点击的按钮文字。
- *
- * 说明：
- * - 当前包名仍是 QQ 音乐：视为 QQ 内部页面（包括 QQ 内 WebView），优先点关闭/返回按钮；找不到或无法唯一定位时执行系统返回。
- * - 当前包名不是 QQ 音乐：调用 app.launch(QQ_PACKAGE) 将 QQ 音乐重新切到前台。
- * - 当前 Android API 只开放 app.launch("com.tencent.qqmusic")，没有强制结束任意第三方 App 进程的接口。
+ * TaskPilot 领饲料
  */
 
 (function () {
