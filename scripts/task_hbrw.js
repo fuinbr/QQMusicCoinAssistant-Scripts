@@ -43,6 +43,8 @@
         qq_ggksp: "广告看视频页[QQ音乐]"
     }
 
+    var PAGE_CATEGORY = "未分类"; // 当前页面库记录均未设置分类，按兼容规则归入未分类。
+
     var round = 0;
 
 
@@ -72,10 +74,10 @@
 
 
     function closeQQInnerPage() {
-        if (Page.is(PAGE.qq_xzxq)) {
+        if (Page.is(PAGE.qq_xzxq, PAGE_CATEGORY)) {
             action.click(BTN.qq_gb_xzxq, "未分类", true);
             return;
-        } else if (Page.is(PAGE.qq_ggksp) || Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq) || Page.is(PAGE.qq_weblx)) {
+        } else if (Page.is(PAGE.qq_ggksp, PAGE_CATEGORY) || Page.is(PAGE.qq_ggxq, PAGE_CATEGORY) || Page.is(PAGE.qq_azxq, PAGE_CATEGORY) || Page.is(PAGE.qq_weblx, PAGE_CATEGORY)) {
             action.click(BTN.qq_gb_ggxq, "未分类", true);
         } else {
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
@@ -91,7 +93,7 @@
         var gk = false;
 
 
-        if(Page.is(PAGE.qq_jbzx_fc)){
+        if(Page.is(PAGE.qq_jbzx_fc, PAGE_CATEGORY)){
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
             device.wait(1000);
@@ -129,7 +131,7 @@
 
             if (!device.wait(4000)) break;
             continue;
-        }else if(page.is(PAGE.qq_jbzx_gkxyt)){
+        }else if(page.is(PAGE.qq_jbzx_gkxyt, PAGE_CATEGORY)){
             device.wait(1000);
             gk = true;
             // 控件库命名调用：观看下一条
