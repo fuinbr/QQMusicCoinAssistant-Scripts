@@ -36,6 +36,7 @@
     var PAGE_CATEGORY = "未分类"; // 当前页面库记录均未设置分类，按兼容规则归入未分类。
 
     var round = 0;
+    var count = 0;
 
     function currentPackage() {
         try {
@@ -240,13 +241,15 @@
         if (flag == 1) {
             log.info("喂食完成，等待5秒福袋降落");
             Action.wait(5000);
+            count++;
         } else if (flag == 2) {
             kgg();
+            count =0;
         } else if (flag == 3) {
 
         }
 
-
+        if(count>3)break;
         if (!device.wait(4000)) break;
     }
 
