@@ -110,7 +110,7 @@
             returnToQQ();
         }
 
-        if (!device.wait(4000)) break;
+        if (!device.wait(8000)) break;
     }
 
     log.info("循环脚本结束，共执行轮数：" + round);
