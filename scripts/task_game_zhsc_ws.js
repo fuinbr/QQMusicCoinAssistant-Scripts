@@ -33,6 +33,8 @@
         qq_weblx: "WEB浏览页[QQ音乐]"
     }
 
+    var PAGE_CATEGORY = "未分类"; // 当前页面库记录均未设置分类，按兼容规则归入未分类。
+
     var round = 0;
 
     function currentPackage() {
@@ -60,10 +62,10 @@
     }
 
     function closeQQInnerPage() {
-        if (Page.is(PAGE.qq_xzxq)) {
+        if (Page.is(PAGE.qq_xzxq, PAGE_CATEGORY)) {
             action.click(BTN.qq_gb_xzxq, "未分类", true);
             return;
-        } else if (Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq) || Page.is(PAGE.qq_weblx)) {
+        } else if (Page.is(PAGE.qq_ggxq, PAGE_CATEGORY) || Page.is(PAGE.qq_azxq, PAGE_CATEGORY) || Page.is(PAGE.qq_weblx, PAGE_CATEGORY)) {
             action.click(BTN.qq_gb_ggxq, "未分类", true);
         } else {
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
@@ -77,7 +79,7 @@
 
         if (pkg === CONFIG.qqPackage) {
             log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
-            if (page.is(PAGE.qq_ggxq)) {
+            if (page.is(PAGE.qq_ggxq, PAGE_CATEGORY)) {
 
                 if (!device.wait(CONFIG.retrySeconds * 1000)) return;
                 // 控件库命名调用：视频任务详情关闭
@@ -117,7 +119,7 @@
                 // 控件库命名调用：关闭广告详情
                 action.click(BTN.qq_gb_ggxq, "未分类", true);
 
-            } else if (page.is(PAGE.qq_xzxq) || page.is(PAGE.qq_azxq) || page.is(PAGE.qq_weblx)) {
+            } else if (page.is(PAGE.qq_xzxq, PAGE_CATEGORY) || page.is(PAGE.qq_azxq, PAGE_CATEGORY) || page.is(PAGE.qq_weblx, PAGE_CATEGORY)) {
 
                 log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
                 if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
@@ -172,7 +174,7 @@
         round++;
         log.info("========== 循环第 " + round + " 轮 ==========");
         var flag = 0; //1 表示喂食，2表示浏览15秒 ，3 接受
-        if (page.is(PAGE.qq_zhss)) {
+        if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
             //不清楚当前页面处于什么状态，先点击浏览15秒广告，不会误触。
             if (!action.click(BTN.ll15mgg, "未分类", true)) {
                 if (!action.click(BTN.ljsx, "未分类", true)) {
@@ -185,13 +187,13 @@
             } else {
                 //log.info("点击了浏览15秒广告按钮");
                 Action.wait(2000);
-                if (page.is(PAGE.qq_zhss)) {
+                if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
                     if (action.click(BTN.ljsx, "未分类", true)) {
                         Action.wait(2000);
-                        if (page.is(PAGE.qq_zhss)) {
+                        if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
                             if (action.click(BTN.sj_ljsx, "未分类", true)) {
                                 Action.wait(2000);
-                                if (page.is(PAGE.qq_zhss)) {
+                                if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
                                     action.click(BTN.ws, "未分类", true);
                                     log.info("点击了喂食按钮");
                                     flag = 1;
