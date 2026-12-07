@@ -19,7 +19,7 @@
       "description": "QQ音乐召唤神龙游戏，自动执行领饲料的任务。",
       "entrypoint": "scripts/task_game_zhsc_lcl.js",
       "version": "0.1.1",
-      "sha256": "04a6264fb559fead534fe61782bb8e88ccbc5c9d2b3d4b36f974120836efe269"
+      "sha256": "b1634d8d81299272658b5368e75010538d525d0167c0484ce99ce71da5469ce6"
     },
     {
       "id": "task_game_zhsc_ws",
@@ -33,7 +33,7 @@
   "files": [
     {
       "path": "scripts/task_game_zhsc_lcl.js",
-      "sha256": "04a6264fb559fead534fe61782bb8e88ccbc5c9d2b3d4b36f974120836efe269"
+      "sha256": "b1634d8d81299272658b5368e75010538d525d0167c0484ce99ce71da5469ce6"
     },
     {
       "path": "scripts/task_game_zhsc_ws.js",
