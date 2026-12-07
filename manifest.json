@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.0",
+  "scriptVersion": "0.6.1",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -10,38 +10,38 @@
       "name": "金币任务自动执行",
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
-      "version": "0.1.0",
-      "sha256": "98b2a4757728a833c40c930b0279c65743249350bd79e65a8c00e35497932d9a"
+      "version": "0.1.1",
+      "sha256": "2891cc4c9233ecd00b1b55fcb80e1b8595c763c151eae5bb1b1d090a0477d713"
     },
     {
       "id": "task_game_zhsc_lcl",
       "name": "召唤神龙领饲料",
       "description": "QQ音乐召唤神龙游戏，自动执行领饲料的任务。",
       "entrypoint": "scripts/task_game_zhsc_lcl.js",
-      "version": "0.1.0",
-      "sha256": "b394c6ab72167ef3cb2435c23f9a3ae0d6e22404ddaefbbe680b237738b0c2b8"
+      "version": "0.1.1",
+      "sha256": "04a6264fb559fead534fe61782bb8e88ccbc5c9d2b3d4b36f974120836efe269"
     },
     {
       "id": "task_game_zhsc_ws",
       "name": "召唤神龙喂食",
       "description": "QQ音乐召唤神龙游戏，自动执行喂食任务。",
       "entrypoint": "scripts/task_game_zhsc_ws.js",
-      "version": "0.1.0",
-      "sha256": "ab634860aadc15604ab6c000d08833b6d09a339c4440b1d64b636d0b18f4a0d7"
+      "version": "0.1.1",
+      "sha256": "51c0cad01cad0b285b6d55ae915006c72992303703c906cadaac764b549e6c64"
     }
   ],
   "files": [
     {
       "path": "scripts/task_game_zhsc_lcl.js",
-      "sha256": "b394c6ab72167ef3cb2435c23f9a3ae0d6e22404ddaefbbe680b237738b0c2b8"
+      "sha256": "04a6264fb559fead534fe61782bb8e88ccbc5c9d2b3d4b36f974120836efe269"
     },
     {
       "path": "scripts/task_game_zhsc_ws.js",
-      "sha256": "ab634860aadc15604ab6c000d08833b6d09a339c4440b1d64b636d0b18f4a0d7"
+      "sha256": "51c0cad01cad0b285b6d55ae915006c72992303703c906cadaac764b549e6c64"
     },
     {
       "path": "scripts/task_hbrw.js",
-      "sha256": "98b2a4757728a833c40c930b0279c65743249350bd79e65a8c00e35497932d9a"
+      "sha256": "2891cc4c9233ecd00b1b55fcb80e1b8595c763c151eae5bb1b1d090a0477d713"
     },
     {
       "path": "lib/qq-script-kit.js"
@@ -53,5 +53,5 @@
       "path": "data/page_library.json"
     }
   ],
-  "releaseNotes": "Add Windows App GitHub task sync, selectable local tasks, and shared named control/page runtime."
+  "releaseNotes": "Update all three task scripts to category-aware action.click(name, categoryPath, allowXYFallback) calls."
 }
