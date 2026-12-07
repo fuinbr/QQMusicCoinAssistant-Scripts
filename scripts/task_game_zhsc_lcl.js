@@ -1,5 +1,5 @@
 /*
- * TaskPilot 领饲料
+ * TaskPilot 领饲料，更新action
  */
 
 (function () {
