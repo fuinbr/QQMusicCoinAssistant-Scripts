@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.1",
+  "scriptVersion": "0.6.2",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -10,7 +10,7 @@
       "name": "金币任务自动执行",
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sha256": "e01f2670774ac662860631fca49f6b37859b5cb8bf22c6d46135bd71fb323964"
     },
     {
@@ -18,7 +18,7 @@
       "name": "召唤神龙领饲料",
       "description": "QQ音乐召唤神龙游戏，自动执行领饲料的任务。",
       "entrypoint": "scripts/task_game_zhsc_lcl.js",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sha256": "8e7df249adb8d848192b1763d52ae885bf7d906fbbdc727e210ae5f313b79370"
     },
     {
@@ -26,7 +26,7 @@
       "name": "召唤神龙喂食",
       "description": "QQ音乐召唤神龙游戏，自动执行喂食任务。",
       "entrypoint": "scripts/task_game_zhsc_ws.js",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sha256": "5669803bdda34a5dbb305ed7956abc31909b1b92548edee65e21132932858126"
     }
   ],
@@ -53,5 +53,5 @@
       "path": "data/page_library.json"
     }
   ],
-  "releaseNotes": "Update all three task scripts to category-aware action.click(name, categoryPath, allowXYFallback) calls."
+  "releaseNotes": "Add category-aware View.get(name, categoryPath), require full category paths for Page.is page-library lookups, and update all three task scripts to pass PAGE_CATEGORY."
 }
