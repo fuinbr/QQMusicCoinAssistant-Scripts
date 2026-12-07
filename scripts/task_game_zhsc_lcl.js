@@ -57,10 +57,10 @@
 
     function closeQQInnerPage() {
         if(Page.is(PAGE.qq_xzxq)){
-            Action.click(BTN.qq_gb_xzxq,true);
+            action.click(BTN.qq_gb_xzxq, "未分类", true);
             return;
         }else if(Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq)){
-            Action.click(BTN.qq_gb_ggxq,true);
+            action.click(BTN.qq_gb_ggxq, "未分类", true);
         }else{
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
             Action.back();
@@ -80,7 +80,7 @@
         }
 
         // 控件命名调用：浏览15秒广告[召唤神宠]
-        var clicked = action.click("浏览15秒广告[召唤神宠]", true);
+        var clicked = action.click("浏览15秒广告[召唤神宠]", "未分类", true);
         if (!clicked) {
             log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
             if (!device.wait(CONFIG.retrySeconds * 1000)) break;
