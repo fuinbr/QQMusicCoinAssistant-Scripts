@@ -73,10 +73,10 @@
 
     function closeQQInnerPage() {
         if (Page.is(PAGE.qq_xzxq)) {
-            Action.click(BTN.qq_gb_xzxq, true);
+            action.click(BTN.qq_gb_xzxq, "未分类", true);
             return;
         } else if (Page.is(PAGE.qq_ggksp) || Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq) || Page.is(PAGE.qq_weblx)) {
-            Action.click(BTN.qq_gb_ggxq, true);
+            action.click(BTN.qq_gb_ggxq, "未分类", true);
         } else {
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
             Action.back();
@@ -95,7 +95,7 @@
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
             device.wait(1000);
-            Action.click(BTN.qq_jbzx_kgg5m,true);
+            action.click(BTN.qq_jbzx_kgg5m, "未分类", true);
             if (!device.wait(CONFIG.retrySeconds * 1000)) break;
 
 
@@ -133,7 +133,7 @@
             device.wait(1000);
             gk = true;
             // 控件库命名调用：观看下一条
-            action.click(BTN.qq_jbzx_gkxyt,true);
+            action.click(BTN.qq_jbzx_gkxyt, "未分类", true);
             //Action.click("看广告5秒");
 
 
@@ -160,7 +160,7 @@
 
         if(!gk){
             // 只在 QQ 音乐前台寻找入口；Action.clickText 会拒绝有歧义的匹配。
-            var clicked = Action.click(BTN.qq_jbzx_kspljb, true);
+            var clicked = action.click(BTN.qq_jbzx_kspljb, "未分类", true);
             if (!clicked) {
                 log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
                 if (!device.wait(CONFIG.retrySeconds * 1000)) break;
@@ -183,12 +183,12 @@
 
         if (!device.wait(CONFIG.retrySeconds * 1000)) break;
         // 控件库命名调用：视频任务详情关闭
-        action.click(BTN.qq_gb_ggxq,true);
+        action.click(BTN.qq_gb_ggxq, "未分类", true);
         if (!device.wait(CONFIG.retrySeconds * 1000)) break;
 
 
         // 控件库命名调用：点击需浏览
-        action.click(BTN.qq_djqll,true );
+        action.click(BTN.qq_djqll, "未分类", true);
 
 
 
@@ -223,7 +223,7 @@
 
 
         // 控件库命名调用：关闭广告详情
-        action.click(BTN.qq_gb_ggxq,true);
+        action.click(BTN.qq_gb_ggxq, "未分类", true);
 
 
 
