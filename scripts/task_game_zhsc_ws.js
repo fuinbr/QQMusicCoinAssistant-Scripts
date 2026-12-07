@@ -61,10 +61,10 @@
 
     function closeQQInnerPage() {
         if (Page.is(PAGE.qq_xzxq)) {
-            Action.click(BTN.qq_gb_xzxq, true);
+            action.click(BTN.qq_gb_xzxq, "未分类", true);
             return;
         } else if (Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq) || Page.is(PAGE.qq_weblx)) {
-            Action.click(BTN.qq_gb_ggxq, true);
+            action.click(BTN.qq_gb_ggxq, "未分类", true);
         } else {
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
             Action.back();
@@ -81,11 +81,11 @@
 
                 if (!device.wait(CONFIG.retrySeconds * 1000)) return;
                 // 控件库命名调用：视频任务详情关闭
-                action.click(BTN.qq_gb_ggxq);
+                action.click(BTN.qq_gb_ggxq, "未分类", true);
                 if (!device.wait(CONFIG.retrySeconds * 1000)) return;
 
                 // 控件库命名调用：点击需浏览
-                action.click(BTN.qq_djqll);
+                action.click(BTN.qq_djqll, "未分类", true);
 
 
                 log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
@@ -115,7 +115,7 @@
 
 
                 // 控件库命名调用：关闭广告详情
-                action.click(BTN.qq_gb_ggxq);
+                action.click(BTN.qq_gb_ggxq, "未分类", true);
 
             } else if (page.is(PAGE.qq_xzxq) || page.is(PAGE.qq_azxq) || page.is(PAGE.qq_weblx)) {
 
@@ -174,9 +174,9 @@
         var flag = 0; //1 表示喂食，2表示浏览15秒 ，3 接受
         if (page.is(PAGE.qq_zhss)) {
             //不清楚当前页面处于什么状态，先点击浏览15秒广告，不会误触。
-            if (!Action.click(BTN.ll15mgg, true)) {
-                if (!Action.click(BTN.ljsx, true)) {
-                    if (!Action.click(BTN.ws, true)) {
+            if (!action.click(BTN.ll15mgg, "未分类", true)) {
+                if (!action.click(BTN.ljsx, "未分类", true)) {
+                    if (!action.click(BTN.ws, "未分类", true)) {
                         log.info("最终得到是需要喂养。");
                     }
                 } else {
@@ -186,13 +186,13 @@
                 //log.info("点击了浏览15秒广告按钮");
                 Action.wait(2000);
                 if (page.is(PAGE.qq_zhss)) {
-                    if (Action.click(BTN.ljsx, true)) {
+                    if (action.click(BTN.ljsx, "未分类", true)) {
                         Action.wait(2000);
                         if (page.is(PAGE.qq_zhss)) {
-                            if (Action.click(BTN.sj_ljsx, true)) {
+                            if (action.click(BTN.sj_ljsx, "未分类", true)) {
                                 Action.wait(2000);
                                 if (page.is(PAGE.qq_zhss)) {
-                                    Action.click(BTN.ws, true);
+                                    action.click(BTN.ws, "未分类", true);
                                     log.info("点击了喂食按钮");
                                     flag = 1;
                                 } else {
@@ -207,7 +207,7 @@
                         }
 
                     } else {
-                        if (Action.click(BTN.ws, true)) {
+                        if (action.click(BTN.ws, "未分类", true)) {
                             log.info("点击了喂食按钮");
                             flag = 1;
                         }
