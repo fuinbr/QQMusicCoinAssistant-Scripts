@@ -30,6 +30,8 @@
         qq_azxq : "安装详情页[QQ音乐]"
     }
 
+    var PAGE_CATEGORY = "未分类"; // 当前页面库记录均未设置分类，按兼容规则归入未分类。
+
     var round = 0;
 
     function currentPackage() {
@@ -56,10 +58,10 @@
     }
 
     function closeQQInnerPage() {
-        if(Page.is(PAGE.qq_xzxq)){
+        if(Page.is(PAGE.qq_xzxq, PAGE_CATEGORY)){
             action.click(BTN.qq_gb_xzxq, "未分类", true);
             return;
-        }else if(Page.is(PAGE.qq_ggxq) || Page.is(PAGE.qq_azxq)){
+        }else if(Page.is(PAGE.qq_ggxq, PAGE_CATEGORY) || Page.is(PAGE.qq_azxq, PAGE_CATEGORY)){
             action.click(BTN.qq_gb_ggxq, "未分类", true);
         }else{
             log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
