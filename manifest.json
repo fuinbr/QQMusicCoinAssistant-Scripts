@@ -11,7 +11,7 @@
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
       "version": "0.1.1",
-      "sha256": "dfcc2324ac729933393071be5e2b8982afd4615530b74583dad3335df3ddffae"
+      "sha256": "e01f2670774ac662860631fca49f6b37859b5cb8bf22c6d46135bd71fb323964"
     },
     {
       "id": "task_game_zhsc_lcl",
@@ -19,7 +19,7 @@
       "description": "QQ音乐召唤神龙游戏，自动执行领饲料的任务。",
       "entrypoint": "scripts/task_game_zhsc_lcl.js",
       "version": "0.1.1",
-      "sha256": "b1634d8d81299272658b5368e75010538d525d0167c0484ce99ce71da5469ce6"
+      "sha256": "8e7df249adb8d848192b1763d52ae885bf7d906fbbdc727e210ae5f313b79370"
     },
     {
       "id": "task_game_zhsc_ws",
@@ -27,21 +27,21 @@
       "description": "QQ音乐召唤神龙游戏，自动执行喂食任务。",
       "entrypoint": "scripts/task_game_zhsc_ws.js",
       "version": "0.1.1",
-      "sha256": "f3e33138f14abd882f8ba68169835cf44ca2cf613a751f3d22803e4cc337bd44"
+      "sha256": "5669803bdda34a5dbb305ed7956abc31909b1b92548edee65e21132932858126"
     }
   ],
   "files": [
     {
       "path": "scripts/task_game_zhsc_lcl.js",
-      "sha256": "b1634d8d81299272658b5368e75010538d525d0167c0484ce99ce71da5469ce6"
+      "sha256": "8e7df249adb8d848192b1763d52ae885bf7d906fbbdc727e210ae5f313b79370"
     },
     {
       "path": "scripts/task_game_zhsc_ws.js",
-      "sha256": "f3e33138f14abd882f8ba68169835cf44ca2cf613a751f3d22803e4cc337bd44"
+      "sha256": "5669803bdda34a5dbb305ed7956abc31909b1b92548edee65e21132932858126"
     },
     {
       "path": "scripts/task_hbrw.js",
-      "sha256": "dfcc2324ac729933393071be5e2b8982afd4615530b74583dad3335df3ddffae"
+      "sha256": "e01f2670774ac662860631fca49f6b37859b5cb8bf22c6d46135bd71fb323964"
     },
     {
       "path": "lib/qq-script-kit.js"
