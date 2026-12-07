@@ -11,7 +11,7 @@
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
       "version": "0.1.1",
-      "sha256": "2891cc4c9233ecd00b1b55fcb80e1b8595c763c151eae5bb1b1d090a0477d713"
+      "sha256": "dfcc2324ac729933393071be5e2b8982afd4615530b74583dad3335df3ddffae"
     },
     {
       "id": "task_game_zhsc_lcl",
@@ -41,7 +41,7 @@
     },
     {
       "path": "scripts/task_hbrw.js",
-      "sha256": "2891cc4c9233ecd00b1b55fcb80e1b8595c763c151eae5bb1b1d090a0477d713"
+      "sha256": "dfcc2324ac729933393071be5e2b8982afd4615530b74583dad3335df3ddffae"
     },
     {
       "path": "lib/qq-script-kit.js"
