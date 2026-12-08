@@ -19,7 +19,7 @@
       "description": "QQ音乐看广告领好礼",
       "entrypoint": "scripts/task_jbzx_kgglhl.js",
       "version": "0.1.0",
-      "sha256": "d7daae79e7bc07ae46a611f5cedf313ce943b244fbfd995e7f46dde68141d04e"
+      "sha256": "7b8fcecc1e54aba62568210c0905e4e7c2211c2e6f6a21a2a170eaab710fffb9"
     },
     {
       "id": "task_game_zhsc_lcl",
@@ -53,7 +53,7 @@
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
-      "sha256": "d7daae79e7bc07ae46a611f5cedf313ce943b244fbfd995e7f46dde68141d04e"
+      "sha256": "7b8fcecc1e54aba62568210c0905e4e7c2211c2e6f6a21a2a170eaab710fffb9"
     },
     {
       "path": "lib/qq-script-kit.js"
