@@ -12,6 +12,13 @@
       "entrypoint": "scripts/task_hbrw.js",
       "version": "0.1.2",
       "sha256": "9a0dc2e10e41542ef996d3277bbdf54cc8e682b03beaa3e9041bbb04af5fbae9"
+    }, 
+    {
+      "id": "task_jbzx_kgglhl",
+      "name": "看广告领好礼",
+      "description": "QQ音乐看广告领好礼",
+      "entrypoint": "scripts/task_jbzx_kgglhl.js",
+      "version": "0.1.0",
     },
     {
       "id": "task_game_zhsc_lcl",
