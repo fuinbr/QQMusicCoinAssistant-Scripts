@@ -5,6 +5,8 @@
 (function () {
     "use strict";
 
+    // 本文件通过 Page.define 注册脚本内临时规则；Page.is/Flow.requirePage 可直接按名称识别。
+
     Page.define("金币任务列表", {
         package: "com.tencent.qqmusic",
         anyText: ["金币中心", "看视频领金币", "做任务得金币", "赚金币"],
