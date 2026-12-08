@@ -5,6 +5,8 @@
 (function () {
     "use strict";
 
+    // 本文件通过 Page.define 注册脚本内临时规则；Page.is/Wait.page 可直接按名称识别。
+
     Page.define("QQ音乐首页", {
         package: "com.tencent.qqmusic",
         anyText: ["推荐", "视频", "我的"],
