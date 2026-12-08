@@ -18,7 +18,7 @@
       "name": "看广告领好礼",
       "description": "QQ音乐看广告领好礼",
       "entrypoint": "scripts/task_jbzx_kgglhl.js",
-      "version": "0.1.0",
+      "version": "0.1.0"
     },
     {
       "id": "task_game_zhsc_lcl",
