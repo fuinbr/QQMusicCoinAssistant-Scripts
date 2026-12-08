@@ -12,13 +12,14 @@
       "entrypoint": "scripts/task_hbrw.js",
       "version": "0.1.2",
       "sha256": "9a0dc2e10e41542ef996d3277bbdf54cc8e682b03beaa3e9041bbb04af5fbae9"
-    }, 
+    },
     {
       "id": "task_jbzx_kgglhl",
       "name": "看广告领好礼",
       "description": "QQ音乐看广告领好礼",
       "entrypoint": "scripts/task_jbzx_kgglhl.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "d7daae79e7bc07ae46a611f5cedf313ce943b244fbfd995e7f46dde68141d04e"
     },
     {
       "id": "task_game_zhsc_lcl",
@@ -49,6 +50,10 @@
     {
       "path": "scripts/task_hbrw.js",
       "sha256": "9a0dc2e10e41542ef996d3277bbdf54cc8e682b03beaa3e9041bbb04af5fbae9"
+    },
+    {
+      "path": "scripts/task_jbzx_kgglhl.js",
+      "sha256": "d7daae79e7bc07ae46a611f5cedf313ce943b244fbfd995e7f46dde68141d04e"
     },
     {
       "path": "lib/qq-script-kit.js"
