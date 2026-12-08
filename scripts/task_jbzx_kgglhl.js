@@ -47,6 +47,11 @@
 
     var round = 0;
 
+    // Android Rhino 将前台包名暴露为 app.currentPackage()，不是全局 currentPackage()。
+    function currentPackage() {
+        return app.currentPackage();
+    }
+
 
   function returnToQQ() {
         log.warn("检测到已离开 QQ 音乐，当前包名=" + currentPackage());
