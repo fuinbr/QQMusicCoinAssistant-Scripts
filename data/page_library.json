@@ -1746,7 +1746,7 @@
       "package": "com.tencent.qqmusic",
       "matchPackage": true,
       "activityContains": "",
-      "matchMode": "composite",
+      "matchMode": "structure",
       "matchTexts": [],
       "textFeatures": [
         "玩法加载中...",
@@ -1756,54 +1756,191 @@
       ],
       "matchPopupTexts": [],
       "matchPatterns": [],
-      "matchControls": [
+      "matchControls": [],
+      "matchStructure": [
         {
+          "childCount": 3,
+          "className": "android.widget.FrameLayout",
+          "clickable": false,
+          "depth": 0,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.view.ViewGroup",
+          "clickable": true,
+          "depth": 1,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.widget.FrameLayout"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 2,
           "className": "android.widget.RelativeLayout",
-          "description": "",
-          "resourceId": "com.tencent.qqmusic:id/a1",
-          "text": ""
+          "clickable": true,
+          "depth": 2,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.ViewGroup"
+          ],
+          "scrollable": false
         },
         {
+          "childCount": 1,
           "className": "android.widget.LinearLayout",
-          "description": "",
-          "resourceId": "com.tencent.qqmusic:id/jjl",
-          "text": ""
+          "clickable": false,
+          "depth": 3,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.widget.RelativeLayout"
+          ],
+          "scrollable": false
         },
         {
+          "childCount": 1,
+          "className": "android.widget.FrameLayout",
+          "clickable": false,
+          "depth": 4,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": true,
+          "parentClasses": [
+            "android.widget.LinearLayout"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 2,
+          "className": "android.webkit.WebView",
+          "clickable": false,
+          "depth": 6,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "com.tencent.tbs.core.webkit.WebView",
+            "android.widget.FrameLayout"
+          ],
+          "scrollable": true
+        },
+        {
+          "childCount": 1,
           "className": "android.view.View",
-          "description": "",
-          "resourceId": "mainblackbg",
-          "text": ""
+          "clickable": false,
+          "depth": 7,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.webkit.WebView"
+          ],
+          "scrollable": false
         },
         {
+          "childCount": 3,
           "className": "android.view.View",
-          "description": "",
-          "resourceId": "mainviewbase",
-          "text": ""
+          "clickable": false,
+          "depth": 8,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
         },
         {
+          "childCount": 1,
           "className": "android.view.View",
-          "description": "",
-          "resourceId": "pixigame",
-          "text": ""
+          "clickable": false,
+          "depth": 9,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
         },
         {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 10,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 2,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 9,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 10,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
           "className": "android.widget.Image",
-          "description": "",
-          "resourceId": "pixiscene",
-          "text": ""
+          "clickable": false,
+          "depth": 11,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 9,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
         }
       ],
       "requiredFeatures": [
-        {
-          "type": "control",
-          "value": {
-            "className": "android.view.View",
-            "description": "",
-            "resourceId": "mainblackbg",
-            "text": ""
-          }
-        },
         {
           "type": "control",
           "value": {
