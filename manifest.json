@@ -36,6 +36,13 @@
       "entrypoint": "scripts/task_game_zhsc_ws.js",
       "version": "0.1.2",
       "sha256": "d295c4365a8f8335db80e792c96d1591ef0671d84a6dd7234bae9b315256c4da"
+    },
+    {
+      "id": "task_game_bgejl",
+      "name": "杂南瓜",
+      "description": "QQ音乐砸南瓜任务",
+      "entrypoint": "scripts/task_game_bgejl.js",
+      "version": "0.1.0"
     }
   ],
   "files": [
