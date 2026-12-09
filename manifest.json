@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.2",
+  "scriptVersion": "0.6.3",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -11,7 +11,7 @@
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
       "version": "0.1.4",
-      "sha256": "fe278d52d373624122835cdaedbc5c9c0a5e2dee8a33875ee8a26f499c32d6eb"
+      "sha256": "296803e8775e771c84bcd97028c285908132714976a5ee120d9403600b37ddc0"
     },
     {
       "id": "task_jbzx_kgglhl",
@@ -49,20 +49,23 @@
     },
     {
       "path": "scripts/task_hbrw.js",
-      "sha256": "fe278d52d373624122835cdaedbc5c9c0a5e2dee8a33875ee8a26f499c32d6eb"
+      "sha256": "296803e8775e771c84bcd97028c285908132714976a5ee120d9403600b37ddc0"
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
       "sha256": "7b8fcecc1e54aba62568210c0905e4e7c2211c2e6f6a21a2a170eaab710fffb9"
     },
     {
-      "path": "lib/qq-script-kit.js"
+      "path": "lib/qq-script-kit.js",
+      "sha256": "e835fce604c646de236f79cc48f1fb911fb1c41e853f6140eb4cc23bfa119142"
     },
     {
-      "path": "data/control_library.json"
+      "path": "data/control_library.json",
+      "sha256": "bccf5eff30dc076881caa4825a87e921a4c7fe9c23253c2fa69d8de40e053d30"
     },
     {
-      "path": "data/page_library.json"
+      "path": "data/page_library.json",
+      "sha256": "8c3068c45725ede0074c6cdec14f6f3235e2505e1806522244a7e9f17d2d9660"
     }
   ],
   "releaseNotes": "Add category-aware View.get(name, categoryPath), require full category paths for Page.is page-library lookups, and update all three task scripts to pass PAGE_CATEGORY."
