@@ -1,4 +1,4 @@
-name: Generate script manifest hashes
+name: Generate script manifest hashes and versions
 
 on:
   push:
@@ -20,9 +20,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
+          fetch-depth: 0
 
-      - name: Generate SHA-256 hashes and files list
+      - name: Generate SHA-256 hashes and bump changed script versions
+        env:
+          MANIFEST_BASE_SHA: ${{ github.event.before }}
+          MANIFEST_HEAD_SHA: ${{ github.sha }}
         run: python3 tools/generate_manifest.py
 
       - name: Commit generated manifest
@@ -34,5 +38,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add manifest.json
-          git commit -m "chore: regenerate script manifest hashes"
+          git commit -m "chore: update script hashes and versions"
           git push
