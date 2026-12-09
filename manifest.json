@@ -11,7 +11,7 @@
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
       "version": "0.1.5",
-      "sha256": "1e94b074bfa14118511e31dc79d25bdfae31acd8320ff8fc4d847b703a797ed4"
+      "sha256": "fe5599f8a31b9d092079b5fc4b0e1ecb7438902e124754437f4ea780582cd4a1"
     },
     {
       "id": "task_jbzx_kgglhl",
@@ -49,7 +49,7 @@
     },
     {
       "path": "scripts/task_hbrw.js",
-      "sha256": "1e94b074bfa14118511e31dc79d25bdfae31acd8320ff8fc4d847b703a797ed4"
+      "sha256": "fe5599f8a31b9d092079b5fc4b0e1ecb7438902e124754437f4ea780582cd4a1"
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
@@ -65,7 +65,7 @@
     },
     {
       "path": "data/page_library.json",
-      "sha256": "8c3068c45725ede0074c6cdec14f6f3235e2505e1806522244a7e9f17d2d9660"
+      "sha256": "546361cd74bb46c847415ef95ef99d01f21f20c61fd43d93be7363bbdcfd374b"
     }
   ],
   "releaseNotes": "Add category-aware View.get(name, categoryPath), require full category paths for Page.is page-library lookups, and update all three task scripts to pass PAGE_CATEGORY."
