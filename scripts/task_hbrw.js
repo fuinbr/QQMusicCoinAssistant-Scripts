@@ -138,7 +138,7 @@
 
             if (!device.wait(4000)) break;
             continue;
-        }else if(Page.is(PAGE.qq_jbzx, PAGE_CATEGORY)){
+        }else if(Page.is("主页", "金币中心")){
                    var view = View.get("看视频", "金币中心 / 红包任务");
             if(view.isExists()){
                 Action.click("看视频", "金币中心 / 红包任务", false);
