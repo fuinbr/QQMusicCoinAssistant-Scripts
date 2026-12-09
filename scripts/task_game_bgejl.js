@@ -171,60 +171,72 @@
         }
     }
 
+    var flag = 0; //1 复活任务 2 看广告任务 3 其他任务
+
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
         log.info("========== 循环第 " + round + " 轮 ==========");
-        var flag = 0; //1 表示喂食，2表示浏览15秒 ，3 接受
-        if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
-            //不清楚当前页面处于什么状态，先点击浏览15秒广告，不会误触。
-            if (!action.click(BTN.ll15mgg, "未分类", true)) {
-                if (!action.click(BTN.ljsx, "未分类", true)) {
-                    if (!action.click(BTN.ws, "未分类", true)) {
-                        log.info("最终得到是需要喂养。");
-                    }
-                } else {
-                    log.info("点击了立即收下按钮");
-                }
-            } else {
-                //log.info("点击了浏览15秒广告按钮");
-                Action.wait(2000);
-                if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
-                    if (action.click(BTN.ljsx, "未分类", true)) {
-                        Action.wait(2000);
-                        if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
-                            if (action.click(BTN.sj_ljsx, "未分类", true)) {
-                                Action.wait(2000);
-                                if (page.is(PAGE.qq_zhss, PAGE_CATEGORY)) {
-                                    action.click(BTN.ws, "未分类", true);
-                                    log.info("点击了喂食按钮");
-                                    flag = 1;
-                                } else {
-                                    flag = 3;
-                                }
-                            } else {
-                                flag = 3;
-                            }
-                        } else {
-                            flag = 3;
-                            log.info("点击了立即收下按钮");
-                        }
 
-                    } else {
-                        if (action.click(BTN.ws, "未分类", true)) {
-                            log.info("点击了喂食按钮");
-                            flag = 1;
-                        }
-                    }
+        if (Page.is("砸南瓜", "游戏")) {
+            var d = true;
+            if (flag == 2) {
+                Action.click("看15秒广告复活(右)", "游戏 / 砸南瓜", true);
+                Action.wait(2000);
+                if (Page.is("砸南瓜", "游戏")) {
+                    log.info("没有暴雷，继续敲南瓜");
+                    flag = 0;
+                    continue;
                 } else {
-                    log.info("点击了浏览15秒广告按钮");
+                    log.info("暴雷了，去看广告复活");
+                    flag = 2;
+                    d = false;
+                }
+
+
+            }
+
+            if (d) {
+
+                Action.click("开心收下(中)", "游戏 / 砸南瓜", true);
+                Action.wait(2000);
+                log.info("默认点击开心收下");
+
+                Action.click("看15秒广告开启游戏", "游戏 / 砸南瓜", true);
+                Action.wait(2000);
+
+                if (Page.is("砸南瓜", "游戏")) {
+                    //没有暴雷，继续敲南瓜
+                    log.info("无效点击，可以忽略");
+
+                    Action.click("看15秒广告复活(左)", "游戏 / 砸南瓜", true);
+                    Action.wait(2000);
+
+                    if (Page.is("砸南瓜", "游戏")) {
+                        //没有暴雷，继续敲南瓜
+                        log.info("没有暴雷，继续敲南瓜");
+                        flag = 0;
+                        continue;
+                    } else {
+                        log.info("暴雷了，去看广告复活");
+                        flag = 2;
+                    }
+
+                } else {
+                    log.info("暴雷了，去看广告复活");
                     flag = 2;
                 }
             }
 
         } else {
+
+            log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
+            if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
+                log.warn("等待被停止请求中断，结束循环。");
+                return;
+            }
             var pkg = currentPackage();
             log.info("15 秒后当前包名：" + pkg);
-
+            flag = 0;
             if (pkg === CONFIG.qqPackage) {
                 log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
                 closeQQInnerPage();
@@ -238,18 +250,9 @@
             }
         }
 
-        if (flag == 1) {
-            log.info("喂食完成，等待5秒福袋降落");
-            Action.wait(5000);
-            count++;
-        } else if (flag == 2) {
+        if (flag == 2) {
             kgg();
-            count =0;
-        } else if (flag == 3) {
-
         }
-
-        if(count>3)break;
         if (!device.wait(4000)) break;
     }
 
