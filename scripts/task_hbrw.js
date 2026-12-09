@@ -192,7 +192,7 @@
         //action.click("看视频1");
 
 
-        if (!device.wait(5000)) break;
+        if (!device.wait(7000)) break;
         // 控件库命名调用：视频任务详情关闭
         action.click(BTN.qq_gb_ggxq, "未分类", true);
         if (!device.wait(4000)) break;
