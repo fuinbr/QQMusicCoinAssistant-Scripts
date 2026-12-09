@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.6",
+  "scriptVersion": "0.6.7",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -42,14 +42,14 @@
       "name": "杂南瓜",
       "description": "QQ音乐砸南瓜任务",
       "entrypoint": "scripts/task_game_bgejl.js",
-      "version": "0.1.1",
-      "sha256": "9bdbfb422b42c3276761a95adf70d4cb86bddd304d4cb3021fd274d99587d1a4"
+      "version": "0.1.2",
+      "sha256": "2143a7344587801d49a84e748d484acd19bb4cc55739413db1aac68bf78f119c"
     }
   ],
   "files": [
     {
       "path": "scripts/task_game_bgejl.js",
-      "sha256": "9bdbfb422b42c3276761a95adf70d4cb86bddd304d4cb3021fd274d99587d1a4"
+      "sha256": "2143a7344587801d49a84e748d484acd19bb4cc55739413db1aac68bf78f119c"
     },
     {
       "path": "scripts/task_game_zhsc_lcl.js",
