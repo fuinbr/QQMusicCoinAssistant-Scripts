@@ -85,14 +85,9 @@
         }
     }
 
-
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
-
-
         var gk = false;
-
-
         if(Page.is(PAGE.qq_jbzx_fc, PAGE_CATEGORY)){
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
@@ -105,12 +100,8 @@
                 log.warn("等待被停止请求中断，结束循环。");
                 break;
             }
-
-
-             var pkg = currentPackage();
-             log.info("5 秒后当前包名：" + pkg);
-
-
+            var pkg = currentPackage();
+            log.info("5 秒后当前包名：" + pkg);
             if (pkg === CONFIG.qqPackage) {
                 log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
                 closeQQInnerPage();
@@ -122,11 +113,7 @@
                 // 外部 App 已接管前台：把 QQ 音乐重新切到前台。
                 returnToQQ();
             }
-
-
             gk =false;
-
-
             if (!device.wait(4000)) break;
             continue;
         }else if(page.is(PAGE.qq_jbzx_gkxyt, PAGE_CATEGORY)){
@@ -135,11 +122,10 @@
             // 控件库命名调用：观看下一条
             action.click(BTN.qq_jbzx_gkxyt, "未分类", true);
             //Action.click("看广告5秒");
-
             if (!device.wait(4000)) break;
             continue;
         }else if(Page.is("主页", "金币中心")){
-                   var view = View.get("看视频", "金币中心 / 红包任务");
+            var view = View.get("看视频", "金币中心 / 红包任务");
             if(view.isExists()){
                 Action.click("看视频", "金币中心 / 红包任务", false);
             }else{
@@ -148,7 +134,6 @@
                 continue;
             }
         }
-
         log.info("========== 循环第 " + round + " 轮 ==========");
         // 每轮开始先确认仍在 QQ 音乐，避免在其他 App 中误点同名按钮。
         if (currentPackage() !== CONFIG.qqPackage) {
@@ -157,7 +142,6 @@
                 continue;
             }
         }
-
 
         var pkg = currentPackage();
         
