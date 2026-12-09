@@ -1,5 +1,5 @@
 /*
- * TaskPilot 爆高额奖励
+ * TaskPilot 爆高额奖励，自动完成砸南瓜任务
  *
  */
 
@@ -185,6 +185,7 @@
                 if (Page.is("砸南瓜", "游戏")) {
                     log.info("没有暴雷，继续敲南瓜");
                     flag = 0;
+                    Action.wait(2000);
                     continue;
                 } else {
                     log.info("暴雷了，去看广告复活");
@@ -198,7 +199,7 @@
             if (d) {
 
                 Action.click("开心收下(中)", "游戏 / 砸南瓜", true);
-                Action.wait(2000);
+                Action.wait(3000);
                 log.info("默认点击开心收下");
 
                 Action.click("看15秒广告开启游戏", "游戏 / 砸南瓜", true);
@@ -215,6 +216,7 @@
                         //没有暴雷，继续敲南瓜
                         log.info("没有暴雷，继续敲南瓜");
                         flag = 0;
+                        Action.wait(2000);
                         continue;
                     } else {
                         log.info("暴雷了，去看广告复活");
