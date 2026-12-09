@@ -1,5 +1,5 @@
 /*
- * TaskPilot 金币中心 看视频任务，更新action , 更新时间
+ * TaskPilot 金币中心 看视频任务，更新action , 更新
  */
 
 
