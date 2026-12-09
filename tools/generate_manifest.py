@@ -23,7 +23,7 @@ def changed_script_paths():
 
     # Local/manual fallback: inspect the latest commit.
     result = subprocess.run(
-        ["git", "diff", "--name-only", "HEAD^", "HEAD", "--", "scripts/"],
+        ["git", "diff", "--name-only", "HEAD^", "HEAD", "--", "scripts/", "lib/"],
         cwd=ROOT, check=False, capture_output=True, text=True,
     )
     return {line.strip() for line in result.stdout.splitlines() if line.strip()}
@@ -73,7 +73,7 @@ def main():
             bumped.append(f"{script_id}: {old_version} -> {item['version']}")
         script_paths.add(path)
 
-    # Bump the catalog version once per push that changes any JS under scripts/.
+    # Bump the catalog version once per push that changes task or shared-runtime JS.
     if changed_scripts or changed_shared:
         old_catalog_version = manifest.get("scriptVersion", "0.1.0")
         manifest["scriptVersion"] = bump_patch(old_catalog_version, "scriptVersion")
