@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "lib/**"
       - "manifest.json"
       - "tools/generate_manifest.py"
       - ".github/workflows/update-manifest.yml"
