@@ -165,7 +165,7 @@
             //var clicked = action.click(BTN.qq_jbzx_kspljb, "未分类", true);
             var view = View.get("看视频", "金币中心 / 红包任务");
             if(view.isExists()){
-                view.click();
+                Action.click("看视频", "金币中心 / 红包任务", false);
             }else{
                 log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
                 if (!device.wait(CONFIG.retrySeconds * 1000)) break;
