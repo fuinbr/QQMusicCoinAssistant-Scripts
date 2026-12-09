@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate manifest SHA-256 values and bump versions for changed scripts."""
+"""Generate manifest SHA-256 values and bump versions for changed scripts/shared runtime."""
 import hashlib
 import json
 import os
@@ -16,7 +16,7 @@ def changed_script_paths():
     after = os.environ.get("MANIFEST_HEAD_SHA", "").strip()
     if before and after and set(before) != {"0"}:
         result = subprocess.run(
-            ["git", "diff", "--name-only", before, after, "--", "scripts/"],
+            ["git", "diff", "--name-only", before, after, "--", "scripts/", "lib/"],
             cwd=ROOT, check=True, capture_output=True, text=True,
         )
         return {line.strip() for line in result.stdout.splitlines() if line.strip()}
@@ -45,7 +45,8 @@ def main():
         raise SystemExit("manifest.json: scripts must be a non-empty array")
 
     changed = changed_script_paths()
-    changed = {path for path in changed if path.startswith("scripts/") and path.endswith(".js")}
+    changed_scripts = {path for path in changed if path.startswith("scripts/") and path.endswith(".js")}
+    changed_shared = {path for path in changed if path.startswith("lib/") and path.endswith(".js")}
 
     seen_ids = set()
     script_paths = set()
@@ -66,19 +67,19 @@ def main():
 
         item["sha256"] = hashlib.sha256(file_path.read_bytes()).hexdigest()
         item.setdefault("version", "0.1.0")
-        if path in changed:
+        if path in changed_scripts:
             old_version = item["version"]
             item["version"] = bump_patch(old_version, f"{script_id}.version")
             bumped.append(f"{script_id}: {old_version} -> {item['version']}")
         script_paths.add(path)
 
     # Bump the catalog version once per push that changes any JS under scripts/.
-    if changed:
+    if changed_scripts or changed_shared:
         old_catalog_version = manifest.get("scriptVersion", "0.1.0")
         manifest["scriptVersion"] = bump_patch(old_catalog_version, "scriptVersion")
         print(f"scriptVersion: {old_catalog_version} -> {manifest['scriptVersion']}")
     else:
-        print("No script source changes detected; version numbers unchanged.")
+        print("No script or shared-runtime source changes detected; version numbers unchanged.")
 
     # Preserve shared runtime/data files, but rebuild all script entries from the catalog.
     old_files = manifest.get("files", [])
@@ -96,7 +97,10 @@ def main():
         file_path = ROOT / path
         if not file_path.is_file():
             raise SystemExit(f"Shared file listed in manifest does not exist: {path}")
-        files.append({"path": path})
+        entry = {"path": path}
+        if file_path.suffix.lower() in {".js", ".json"}:
+            entry["sha256"] = hashlib.sha256(file_path.read_bytes()).hexdigest()
+        files.append(entry)
 
     manifest["files"] = files
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
