@@ -137,27 +137,22 @@
             //Action.click("看广告5秒");
 
             if (!device.wait(4000)) break;
-            //continue;
+            continue;
+        }else if(age.is(PAGE.qq_jbzx, PAGE_CATEGORY)){
+                   var view = View.get("看视频", "金币中心 / 红包任务");
+            if(view.isExists()){
+                Action.click("看视频", "金币中心 / 红包任务", false);
+            }else{
+                log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
+                if (!device.wait(CONFIG.retrySeconds * 1000)) break;
+                continue;
+            }
         }
 
         log.info("========== 循环第 " + round + " 轮 ==========");
         // 每轮开始先确认仍在 QQ 音乐，避免在其他 App 中误点同名按钮。
         if (currentPackage() !== CONFIG.qqPackage) {
             if (!returnToQQ()) {
-                if (!device.wait(CONFIG.retrySeconds * 1000)) break;
-                continue;
-            }
-        }
-
-
-        if(!gk){
-            // 只在 QQ 音乐前台寻找入口；Action.clickText 会拒绝有歧义的匹配。
-            //var clicked = action.click(BTN.qq_jbzx_kspljb, "未分类", true);
-            var view = View.get("看视频", "金币中心 / 红包任务");
-            if(view.isExists()){
-                Action.click("看视频", "金币中心 / 红包任务", false);
-            }else{
-                log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
                 if (!device.wait(CONFIG.retrySeconds * 1000)) break;
                 continue;
             }
