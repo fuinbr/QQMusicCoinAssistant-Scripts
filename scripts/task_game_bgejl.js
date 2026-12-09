@@ -225,7 +225,7 @@
 
                 } else {
                     log.info("暴雷了，去看广告复活");
-                    flag = 2;
+                    flag = 1;
                 }
             }
 
@@ -252,7 +252,7 @@
             }
         }
 
-        if (flag == 2) {
+        if (flag == 2 || flag == 1) {
             kgg();
         }
         if (!device.wait(4000)) break;
