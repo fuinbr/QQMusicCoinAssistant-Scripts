@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.3",
+  "scriptVersion": "0.6.4",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -10,8 +10,8 @@
       "name": "金币任务自动执行",
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
-      "version": "0.1.4",
-      "sha256": "296803e8775e771c84bcd97028c285908132714976a5ee120d9403600b37ddc0"
+      "version": "0.1.5",
+      "sha256": "1e94b074bfa14118511e31dc79d25bdfae31acd8320ff8fc4d847b703a797ed4"
     },
     {
       "id": "task_jbzx_kgglhl",
@@ -49,7 +49,7 @@
     },
     {
       "path": "scripts/task_hbrw.js",
-      "sha256": "296803e8775e771c84bcd97028c285908132714976a5ee120d9403600b37ddc0"
+      "sha256": "1e94b074bfa14118511e31dc79d25bdfae31acd8320ff8fc4d847b703a797ed4"
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
