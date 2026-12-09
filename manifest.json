@@ -10,7 +10,7 @@
       "name": "金币任务自动执行",
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "sha256": "fe278d52d373624122835cdaedbc5c9c0a5e2dee8a33875ee8a26f499c32d6eb"
     },
     {
