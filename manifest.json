@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.4",
+  "scriptVersion": "0.6.5",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -61,11 +61,11 @@
     },
     {
       "path": "data/control_library.json",
-      "sha256": "bccf5eff30dc076881caa4825a87e921a4c7fe9c23253c2fa69d8de40e053d30"
+      "sha256": "9615e82e4e3a90cb16af8ab8c8cdb89830cf3a069e1df6721c87d39414bafa5e"
     },
     {
       "path": "data/page_library.json",
-      "sha256": "546361cd74bb46c847415ef95ef99d01f21f20c61fd43d93be7363bbdcfd374b"
+      "sha256": "f9df4a39e1766b03dd20244b75b72f354027dba4a268fede6f2f73fc167bd624"
     }
   ],
   "releaseNotes": "Add category-aware View.get(name, categoryPath), require full category paths for Page.is page-library lookups, and update all three task scripts to pass PAGE_CATEGORY."
