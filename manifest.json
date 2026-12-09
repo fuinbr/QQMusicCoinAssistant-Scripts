@@ -42,10 +42,15 @@
       "name": "杂南瓜",
       "description": "QQ音乐砸南瓜任务",
       "entrypoint": "scripts/task_game_bgejl.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "8d359256ae0d833c339b885c5fc6d07c7984a16f7feb171c625714fc6e515012"
     }
   ],
   "files": [
+    {
+      "path": "scripts/task_game_bgejl.js",
+      "sha256": "8d359256ae0d833c339b885c5fc6d07c7984a16f7feb171c625714fc6e515012"
+    },
     {
       "path": "scripts/task_game_zhsc_lcl.js",
       "sha256": "dd9e44a90d958fc472f5dd84b728e7dacc2e4eb2a74ae5dacec98b36d0ce7ab4"
