@@ -100,8 +100,6 @@
             action.click(BTN.qq_jbzx_kgg5m, "未分类", true);
             if (!device.wait(CONFIG.retrySeconds * 1000)) break;
 
-
-
             log.info("入口已点击，随机等待 5~8 秒。");
             if (!Action.wait(5, 8)) {
                 log.warn("等待被停止请求中断，结束循环。");
@@ -138,19 +136,11 @@
             action.click(BTN.qq_jbzx_gkxyt, "未分类", true);
             //Action.click("看广告5秒");
 
-
             if (!device.wait(4000)) break;
-            continue;
+            //continue;
         }
 
-
-
-
-
-
         log.info("========== 循环第 " + round + " 轮 ==========");
-
-
         // 每轮开始先确认仍在 QQ 音乐，避免在其他 App 中误点同名按钮。
         if (currentPackage() !== CONFIG.qqPackage) {
             if (!returnToQQ()) {
@@ -171,37 +161,19 @@
                 if (!device.wait(CONFIG.retrySeconds * 1000)) break;
                 continue;
             }
-            //Action.click("看视频", "金币中心 / 红包任务", false);
-            // if (!clicked) {
-            //     log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
-            //     if (!device.wait(CONFIG.retrySeconds * 1000)) break;
-            //     continue;
-            // }
         }
 
 
         var pkg = currentPackage();
         
-        
         log.info("等待3秒，点击详情区域"+pkg);
 
-
-        //device.wait(3000);
-
-
-        //action.click("看视频1");
-
-
-        if (!device.wait(7000)) break;
+        if (!device.wait(6000)) break;
         // 控件库命名调用：视频任务详情关闭
         action.click(BTN.qq_gb_ggxq, "未分类", true);
-        if (!device.wait(4000)) break;
-
-
+        if (!device.wait(3000)) break;
         // 控件库命名调用：点击需浏览
         action.click(BTN.qq_djqll, "未分类", true);
-
-
 
         log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
         if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
