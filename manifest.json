@@ -58,7 +58,8 @@
       "name": "摇钱树浇水",
       "description": "QQ音乐摇钱树浇水任务",
       "entrypoint": "scripts/task_game_yqs_js.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "1f35e79adb69407796ab515738f2f6c14f6047af3b01d3a2d692fef6a2ada660"
     }
   ],
   "files": [
@@ -67,7 +68,11 @@
       "sha256": "2143a7344587801d49a84e748d484acd19bb4cc55739413db1aac68bf78f119c"
     },
     {
-      "path": "scripts/task_game_qys_dsd.js",
+      "path": "scripts/task_game_yqs_dsd.js",
+      "sha256": "1f35e79adb69407796ab515738f2f6c14f6047af3b01d3a2d692fef6a2ada660"
+    },
+    {
+      "path": "scripts/task_game_yqs_js.js",
       "sha256": "1f35e79adb69407796ab515738f2f6c14f6047af3b01d3a2d692fef6a2ada660"
     },
     {
