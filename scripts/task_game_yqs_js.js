@@ -89,7 +89,7 @@
             continue;
         }
 
-        Action.wait(8000);
+        Action.wait(10000);
 
         Action.click("浏览15秒领取B", "游戏 / 摇钱树", true);
     
