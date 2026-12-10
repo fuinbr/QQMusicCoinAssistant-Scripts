@@ -100,7 +100,7 @@
         //   break;
         // }
 
-        Action.wait(3000);
+        Action.wait(10000);
         var matched = Page.is("摇钱树", "游戏");
         if(matched){
             continue;
