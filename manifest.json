@@ -49,9 +49,16 @@
       "id": "task_game_qys_dsd",
       "name": "摇钱树得水滴",
       "description": "QQ音乐摇钱树得水滴任务",
-      "entrypoint": "scripts/task_game_qys_dsd.js",
+      "entrypoint": "scripts/task_game_yqs_dsd.js",
       "version": "0.1.0",
       "sha256": "1f35e79adb69407796ab515738f2f6c14f6047af3b01d3a2d692fef6a2ada660"
+    },
+    {
+      "id": "task_game_yqs_js",
+      "name": "摇钱树浇水",
+      "description": "QQ音乐摇钱树浇水任务",
+      "entrypoint": "scripts/task_game_yqs_js.js",
+      "version": "0.1.0"
     }
   ],
   "files": [
