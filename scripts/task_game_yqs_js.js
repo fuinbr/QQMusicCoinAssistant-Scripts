@@ -69,6 +69,8 @@
         }
     }
 
+    var count =0;
+
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
         log.info("========== 循环第 " + round + " 轮 ==========");
@@ -103,8 +105,15 @@
         Action.wait(3000);
         var matched = Page.is("摇钱树", "游戏");
         if(matched){
+            if(count > 3) {
+                break;
+            }
+            
+            count++;
             continue;
         }
+
+        count = 0;
         
 
         log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
