@@ -101,6 +101,11 @@
         // }
 
         Action.wait(3000);
+        var matched = Page.is("摇钱树", "游戏");
+        if(matched){
+            continue;
+        }
+        
 
         log.info("入口已点击，随机等待 " + CONFIG.stayMinSeconds + "~" + CONFIG.stayMaxSeconds + " 秒。");
         if (!Action.wait(CONFIG.stayMinSeconds, CONFIG.stayMaxSeconds)) {
