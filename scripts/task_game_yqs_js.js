@@ -83,7 +83,9 @@
             }
         }
 
-
+        Action.click("立即收下(升级)", "游戏 / 摇钱树", true);
+        Action.wait(3000);
+        
         Action.click("开心收下", "游戏 / 摇钱树", true);
         Action.wait(3000);
 
