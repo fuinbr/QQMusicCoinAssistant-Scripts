@@ -85,7 +85,7 @@
 
 
         Action.click("开心收下", "游戏 / 摇钱树", true);
-        Action.wait(30000);
+        Action.wait(3000);
 
         // 控件命名调用：浏览15秒广告[召唤神宠]
         var clicked = Action.click("立即浇水", "游戏 / 摇钱树", true);
