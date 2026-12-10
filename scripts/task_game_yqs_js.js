@@ -1,5 +1,5 @@
 /*
- * TaskPilot 领饲料，更新action
+ * TaskPilot 摇钱树，浇水任务。
  */
 
 (function () {
@@ -82,7 +82,7 @@
         }
 
         // 控件命名调用：浏览15秒广告[召唤神宠]
-        var clicked = Action.click("得水滴", "游戏 / 摇钱树", true);
+        var clicked = Action.click("立即浇水", "游戏 / 摇钱树", true);
         if (!clicked) {
             log.warn("当前页面未能唯一定位到目标按钮，等待后重试。");
             if (!device.wait(CONFIG.retrySeconds * 1000)) break;
@@ -90,13 +90,15 @@
         }
 
         Action.wait(3000);
+
+        Action.click("浏览15秒领取B", "游戏 / 摇钱树", true);
     
-        var view = View.get("浏览15秒领取", "游戏 / 摇钱树");
-        if(view.isExists()){
-          view.click();
-        }else{
-          break;
-        }
+        // var view = View.get("浏览15秒领取", "游戏 / 摇钱树");
+        // if(view.isExists()){
+        //   view.click();
+        // }else{
+        //   break;
+        // }
 
         Action.wait(3000);
 
