@@ -89,7 +89,7 @@
             continue;
         }
 
-        Action.wait(3000);
+        Action.wait(8000);
 
         Action.click("浏览15秒领取B", "游戏 / 摇钱树", true);
     
@@ -100,7 +100,7 @@
         //   break;
         // }
 
-        Action.wait(10000);
+        Action.wait(3000);
         var matched = Page.is("摇钱树", "游戏");
         if(matched){
             continue;
