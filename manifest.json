@@ -45,6 +45,15 @@
       "version": "0.1.2",
       "sha256": "2143a7344587801d49a84e748d484acd19bb4cc55739413db1aac68bf78f119c"
     }
+,
+    {
+      "id": "task_game_qys_dsd",
+      "name": "摇钱树得水滴",
+      "description": "QQ音乐摇钱树得水滴任务",
+      "entrypoint": "scripts/task_game_qys_dsd.js",
+      "version": "0.1.0"
+    }
+    
   ],
   "files": [
     {
