@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.10",
+  "scriptVersion": "0.6.11",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -58,8 +58,8 @@
       "name": "摇钱树浇水",
       "description": "QQ音乐摇钱树浇水任务",
       "entrypoint": "scripts/task_game_yqs_js.js",
-      "version": "0.1.0",
-      "sha256": "1f35e79adb69407796ab515738f2f6c14f6047af3b01d3a2d692fef6a2ada660"
+      "version": "0.1.1",
+      "sha256": "42c40a9b1ce590a62672707b751d13809ea2b05e8cf6c0595fe1d4e077580c9f"
     }
   ],
   "files": [
@@ -73,7 +73,7 @@
     },
     {
       "path": "scripts/task_game_yqs_js.js",
-      "sha256": "1f35e79adb69407796ab515738f2f6c14f6047af3b01d3a2d692fef6a2ada660"
+      "sha256": "42c40a9b1ce590a62672707b751d13809ea2b05e8cf6c0595fe1d4e077580c9f"
     },
     {
       "path": "scripts/task_game_zhsc_lcl.js",
