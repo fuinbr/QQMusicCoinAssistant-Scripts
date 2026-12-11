@@ -1,5 +1,5 @@
 /*
- * TaskPilot 腾讯视频 金币中心 看广告领金币（20）
+ * TaskPilot 腾讯视频 金币中心 看视频任务，更新action , 更新
  */
 
 
@@ -75,7 +75,7 @@
         round++;
         
 
-        var view = View.get("看视频", "腾讯视频 / 金币中心");
+        var view = View.get("去完成", "腾讯视频 / 金币中心");
         if(Page.is("金币中心浮层", "腾讯视频 / 做任务领更多金币")){
       
             //Action.click("看广告5秒");
