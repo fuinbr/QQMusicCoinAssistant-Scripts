@@ -74,7 +74,8 @@
       "name": "腾讯视频看广告领金币",
       "description": "腾讯视频看广告领金币20任务",
       "entrypoint": "scripts/txsp_jbzx_kggljb.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "2ea73b61459819070e4cb9a87b3a37d5796531e3b07652a7a966fd09594823c3"
     }
   ],
   "files": [
@@ -105,6 +106,10 @@
     {
       "path": "scripts/task_jbzx_kgglhl.js",
       "sha256": "b426b001b946e7a9ec219de1b3ca21538f01d45bbe993f1932d3f0d7bb0f9a4d"
+    },
+    {
+      "path": "scripts/txsp_jbzx_kggljb.js",
+      "sha256": "2ea73b61459819070e4cb9a87b3a37d5796531e3b07652a7a966fd09594823c3"
     },
     {
       "path": "scripts/txsp_jbzx_ksh.js",
