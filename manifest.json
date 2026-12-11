@@ -97,11 +97,11 @@
     },
     {
       "path": "data/control_library.json",
-      "sha256": "df80825f3cfa63c980fb16c3f008bad204e0f16e3603df18c684bddb4ec55e58"
+      "sha256": "a1d0fe9464dfc34499510e845d1961ae6df51075db3301d150fd6be4bf79d387"
     },
     {
       "path": "data/page_library.json",
-      "sha256": "5e8ed80fcc9f2c31c201f6905bb3f52c2089cb886a2ef413a7d341d7cde91f84"
+      "sha256": "0b3ea8bab8ccc3486e59baeac37a0b81b64147c31c79ca7306f794f5d13c99f7"
     }
   ],
   "releaseNotes": "Add category-aware View.get(name, categoryPath), require full category paths for Page.is page-library lookups, and update all three task scripts to pass PAGE_CATEGORY."
