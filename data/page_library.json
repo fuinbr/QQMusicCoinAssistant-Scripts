@@ -7136,6 +7136,812 @@
       "hitText": [],
       "minFeatureHits": 1,
       "minTextHits": 1
+    },
+    {
+      "name": "免费领好礼",
+      "categoryPath": "金币中心",
+      "package": "com.tencent.qqmusic",
+      "matchPackage": true,
+      "activityContains": "",
+      "matchMode": "composite",
+      "matchTexts": [
+        "领取记录"
+      ],
+      "textFeatures": [
+        "看广告领好礼",
+        "返回",
+        "领取记录",
+        "top_prize_bg_1121.b1fa6ae11",
+        "库存",
+        "0",
+        "看广告做任务",
+        "任务进度",
+        "完成以下广告任务得好礼",
+        "(",
+        "3/5",
+        ")",
+        "4",
+        "5",
+        "今日活动任务已完成",
+        "已完成",
+        "广告",
+        "下载并打开 英语天天练 15秒",
+        "去下载",
+        "夸克｜纯净无广，夸克读小说超爽！赶快下载夸克搜索吧！",
+        "去浏览",
+        "去「金币中心」，赚更多奖励 >",
+        "首页",
+        "视频",
+        "刷歌",
+        "星光",
+        "我的"
+      ],
+      "matchPopupTexts": [],
+      "matchPatterns": [],
+      "matchControls": [
+        {
+          "className": "android.widget.Button",
+          "description": "",
+          "resourceId": "",
+          "text": "领取记录"
+        }
+      ],
+      "matchStructure": [
+        {
+          "childCount": 6,
+          "className": "android.widget.FrameLayout",
+          "clickable": false,
+          "depth": 0,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.view.ViewGroup",
+          "clickable": true,
+          "depth": 1,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.widget.FrameLayout"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.widget.RelativeLayout",
+          "clickable": true,
+          "depth": 2,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.ViewGroup"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.widget.LinearLayout",
+          "clickable": false,
+          "depth": 3,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.widget.RelativeLayout"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.widget.FrameLayout",
+          "clickable": false,
+          "depth": 4,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": true,
+          "parentClasses": [
+            "android.widget.LinearLayout"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.webkit.WebView",
+          "clickable": false,
+          "depth": 5,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.widget.FrameLayout"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.webkit.WebView",
+          "clickable": false,
+          "depth": 6,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.webkit.WebView"
+          ],
+          "scrollable": true
+        },
+        {
+          "childCount": 2,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 7,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.webkit.WebView"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 8,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 2,
+          "className": "android.view.View",
+          "clickable": true,
+          "depth": 8,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 2,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 9,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.Button",
+          "clickable": true,
+          "depth": 10,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.Button",
+          "clickable": true,
+          "depth": 10,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 4,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 9,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 3,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 10,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.Image",
+          "clickable": false,
+          "depth": 11,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 3,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 11,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.view.View",
+          "clickable": true,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 7,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 13,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 11,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 1,
+          "className": "android.view.View",
+          "clickable": true,
+          "depth": 12,
+          "enabled": true,
+          "focusable": true,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 13,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 3,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 10,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 5,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 11,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 12,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 11,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 2,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 2,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 13,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 5,
+          "className": "android.view.View",
+          "clickable": false,
+          "depth": 13,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 14,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 3,
+          "className": "android.view.View",
+          "clickable": true,
+          "depth": 12,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 13,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 13,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        },
+        {
+          "childCount": 0,
+          "className": "android.widget.TextView",
+          "clickable": false,
+          "depth": 13,
+          "enabled": true,
+          "focusable": false,
+          "longClickable": false,
+          "parentClasses": [
+            "android.view.View"
+          ],
+          "scrollable": false
+        }
+      ],
+      "requiredFeatures": [
+        {
+          "type": "text",
+          "value": "领取记录"
+        }
+      ],
+      "required_texts": [],
+      "allText": [],
+      "anyText": [],
+      "anyResourceIds": [],
+      "hitText": [
+        "领取记录"
+      ],
+      "minFeatureHits": 1,
+      "minTextHits": 1
     }
   ],
   "categories": [
