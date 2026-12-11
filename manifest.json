@@ -61,6 +61,16 @@
       "version": "0.1.9",
       "sha256": "d0e72627fa573d4cb78c2e1a75adb2f261b1d61a51aaa141266272e7f0872351"
     }
+,
+    {
+      "id": "txsp_jbzx_ksh_js",
+      "name": "腾讯视频看视频",
+      "description": "腾讯视频看视频任务",
+      "entrypoint": "scripts/txsp_jbzx_ksh.js",
+      "version": "0.1.0"
+    }
+
+    
   ],
   "files": [
     {
