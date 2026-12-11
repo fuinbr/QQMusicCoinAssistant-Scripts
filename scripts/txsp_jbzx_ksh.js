@@ -46,26 +46,46 @@
 
 
     function closeQQInnerPage() {
-        if ( Page.is("广告详情页", "腾讯视频")) {
-            Action.click("关闭", "腾讯视频 / 广告", false);
-            return;
-        }  else {
-            log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
-            Action.back();
-        }
+
+          var view = View.get("关闭", "腾讯视频 / 广告");
+            if(view.isExists()){
+                view.click();
+            }else{
+                view = View.get("关闭A", "腾讯视频 / 广告");
+                if(view.isExists()){
+                    view.click();
+                }else{
+                    log.info("兜底按钮");
+                    Action.click("关闭[坐标]", "腾讯视频 / 广告", true);
+                }
+            }
+
+
+
+        // if ( Page.is("广告详情页", "腾讯视频")) {
+        //     Action.click("关闭", "腾讯视频 / 广告", false);
+        //     return;
+        // }  else {
+        //     log.info("没有找到唯一可点击的关闭/返回按钮，改用系统返回。");
+        //     Action.back();
+        // }
     }
 
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
-        var gk = false;
+        
+
+        var view = View.get("看视频", "腾讯视频 / 金币中心");
         if(Page.is("金币中心浮层", "腾讯视频 / 做任务领更多金币")){
+      
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
             device.wait(1000);
             Action.click("做广告任务再领金币", "腾讯视频 / 金币中心", false);
             if (!device.wait(CONFIG.retrySeconds * 1000)) break;
 
-        }else if(Page.is("金币中心", "腾讯视频")){
+        }else if(Page.is("金币中心", "腾讯视频") && view.isExists()){
+        
             var view = View.get("看视频", "腾讯视频 / 金币中心");
             if(view.isExists()){
                 view.click();
@@ -74,7 +94,25 @@
                 if (!device.wait(CONFIG.retrySeconds * 1000)) break;
                 continue;
             }
+        }else{
+
+             var pkg = currentPackage();
+            if (pkg === CONFIG.qqPackage) {
+                log.info("仍处于 QQ 音乐内部页面，尝试关闭或返回。");
+                closeQQInnerPage();
+                // 操作后重新取前台包名，避免基于旧页面继续动作。
+                if (currentPackage() !== CONFIG.qqPackage) {
+                    returnToQQ();
+                }
+            } else {
+                // 外部 App 已接管前台：把 QQ 音乐重新切到前台。
+                returnToQQ();
+            }
+
+
         }
+
+
         log.info("========== 循环第 " + round + " 轮 ==========");
         // 每轮开始先确认仍在 QQ 音乐，避免在其他 App 中误点同名按钮。
         if (currentPackage() !== CONFIG.qqPackage) {
@@ -84,7 +122,7 @@
             }
         }
 
-        var pkg = currentPackage();
+       
         
         log.info("等待3秒，点击详情区域"+pkg);
 
