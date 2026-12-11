@@ -1,5 +1,5 @@
 /*
- * TaskPilot 腾讯视频 金币中心 看视频任务，更新action , 更新
+ * TaskPilot 腾讯视频 金币中心 看广告任务（20）
  */
 
 
@@ -86,7 +86,7 @@
 
         }else if(Page.is("金币中心", "腾讯视频") && view.isExists()){
         
-            var view = View.get("看视频", "腾讯视频 / 金币中心");
+            //var view = View.get("看视频", "腾讯视频 / 金币中心");
             if(view.isExists()){
                 view.click();
             }else{
