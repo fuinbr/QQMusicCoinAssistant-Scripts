@@ -47,9 +47,13 @@
 
     var round = 0;
 
-    // Android Rhino 将前台包名暴露为 app.currentPackage()，不是全局 currentPackage()。
     function currentPackage() {
-        return app.currentPackage();
+        try {
+            return String(app.currentPackage() || "");
+        } catch (e) {
+            log.error("读取当前应用包名失败：" + e);
+            return "";
+        }
     }
 
 
