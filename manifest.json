@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.21",
+  "scriptVersion": "0.6.22",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -18,8 +18,8 @@
       "name": "看广告领好礼",
       "description": "QQ音乐看广告领好礼",
       "entrypoint": "scripts/task_jbzx_kgglhl.js",
-      "version": "0.1.0",
-      "sha256": "7b8fcecc1e54aba62568210c0905e4e7c2211c2e6f6a21a2a170eaab710fffb9"
+      "version": "0.1.1",
+      "sha256": "b426b001b946e7a9ec219de1b3ca21538f01d45bbe993f1932d3f0d7bb0f9a4d"
     },
     {
       "id": "task_game_zhsc_lcl",
@@ -89,7 +89,7 @@
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
-      "sha256": "7b8fcecc1e54aba62568210c0905e4e7c2211c2e6f6a21a2a170eaab710fffb9"
+      "sha256": "b426b001b946e7a9ec219de1b3ca21538f01d45bbe993f1932d3f0d7bb0f9a4d"
     },
     {
       "path": "lib/qq-script-kit.js",
