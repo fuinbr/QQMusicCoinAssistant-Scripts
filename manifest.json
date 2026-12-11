@@ -60,17 +60,15 @@
       "entrypoint": "scripts/task_game_yqs_js.js",
       "version": "0.1.9",
       "sha256": "d0e72627fa573d4cb78c2e1a75adb2f261b1d61a51aaa141266272e7f0872351"
-    }
-,
+    },
     {
       "id": "txsp_jbzx_ksh_js",
       "name": "腾讯视频看视频",
       "description": "腾讯视频看视频任务",
       "entrypoint": "scripts/txsp_jbzx_ksh.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "c8bdd9179cfa94bb0bb5b0d2a669b18303d38a8de0eee8ea4bdb081cc1f78e9d"
     }
-
-    
   ],
   "files": [
     {
@@ -100,6 +98,10 @@
     {
       "path": "scripts/task_jbzx_kgglhl.js",
       "sha256": "b426b001b946e7a9ec219de1b3ca21538f01d45bbe993f1932d3f0d7bb0f9a4d"
+    },
+    {
+      "path": "scripts/txsp_jbzx_ksh.js",
+      "sha256": "c8bdd9179cfa94bb0bb5b0d2a669b18303d38a8de0eee8ea4bdb081cc1f78e9d"
     },
     {
       "path": "lib/qq-script-kit.js",
