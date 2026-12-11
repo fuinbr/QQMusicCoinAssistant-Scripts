@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.23",
+  "scriptVersion": "0.6.24",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -66,8 +66,8 @@
       "name": "腾讯视频看视频",
       "description": "腾讯视频看视频任务",
       "entrypoint": "scripts/txsp_jbzx_ksh.js",
-      "version": "0.1.0",
-      "sha256": "c8bdd9179cfa94bb0bb5b0d2a669b18303d38a8de0eee8ea4bdb081cc1f78e9d"
+      "version": "0.1.1",
+      "sha256": "36f4b6fe0593b36539015dade8dea5401d30eed2ec4611b2cce0034a3706f31a"
     }
   ],
   "files": [
@@ -101,7 +101,7 @@
     },
     {
       "path": "scripts/txsp_jbzx_ksh.js",
-      "sha256": "c8bdd9179cfa94bb0bb5b0d2a669b18303d38a8de0eee8ea4bdb081cc1f78e9d"
+      "sha256": "36f4b6fe0593b36539015dade8dea5401d30eed2ec4611b2cce0034a3706f31a"
     },
     {
       "path": "lib/qq-script-kit.js",
