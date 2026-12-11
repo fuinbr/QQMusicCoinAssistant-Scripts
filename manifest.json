@@ -76,13 +76,6 @@
       "entrypoint": "scripts/txsp_jbzx_kggljb.js",
       "version": "0.1.0",
       "sha256": "2ea73b61459819070e4cb9a87b3a37d5796531e3b07652a7a966fd09594823c3"
-    },
-    {
-      "id": "txsp_jbzx_kggljb",
-      "name": "腾讯视频看广告领金币",
-      "description": "腾讯视频看广告领金币20任务",
-      "entrypoint": "scripts/txsp_jbzx_kggljb.js",
-      "version": "0.1.0"
     }
   ],
   "files": [
