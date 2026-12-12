@@ -88,7 +88,7 @@
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
         var gk = false;
-        if(Page.is(PAGE.qq_jbzx_fc, PAGE_CATEGORY)){
+        if(Page.is(PAGE.qq_jbzx_fc, PAGE_CATEGORY) || Page.is("看广告领好礼", "金币中心")){
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
             device.wait(1000);
