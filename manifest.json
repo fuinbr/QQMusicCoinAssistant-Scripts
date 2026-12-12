@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.26",
+  "scriptVersion": "0.6.27",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -10,8 +10,8 @@
       "name": "金币任务自动执行",
       "description": "QQ音乐红包任务，自动执行任务。",
       "entrypoint": "scripts/task_hbrw.js",
-      "version": "0.1.6",
-      "sha256": "124150d837af9209c615b91e7ec9426bfbaeaf161786afc3e62279a6beb7a5b7"
+      "version": "0.1.7",
+      "sha256": "f140aeeffa72e6c0cc5de7abeabcd773002dcf2209474c3a61b3ea4aa9aa6acb"
     },
     {
       "id": "task_jbzx_kgglhl",
@@ -101,7 +101,7 @@
     },
     {
       "path": "scripts/task_hbrw.js",
-      "sha256": "124150d837af9209c615b91e7ec9426bfbaeaf161786afc3e62279a6beb7a5b7"
+      "sha256": "f140aeeffa72e6c0cc5de7abeabcd773002dcf2209474c3a61b3ea4aa9aa6acb"
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
@@ -125,7 +125,7 @@
     },
     {
       "path": "data/page_library.json",
-      "sha256": "0b3ea8bab8ccc3486e59baeac37a0b81b64147c31c79ca7306f794f5d13c99f7"
+      "sha256": "79a61a1a5e697abc930ab865b65f98e17efa05383522c26f7c31150d2c5a1333"
     }
   ],
   "releaseNotes": "Add category-aware View.get(name, categoryPath), require full category paths for Page.is page-library lookups, and update all three task scripts to pass PAGE_CATEGORY."
