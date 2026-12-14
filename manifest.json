@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.28",
+  "scriptVersion": "0.6.29",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -117,7 +117,7 @@
     },
     {
       "path": "lib/qq-script-kit.js",
-      "sha256": "e835fce604c646de236f79cc48f1fb911fb1c41e853f6140eb4cc23bfa119142"
+      "sha256": "6d40ae2b0fd5725207b3e74549b8f267ad02aa0c329bceb10ad63e859a3d0be4"
     },
     {
       "path": "data/control_library.json",
@@ -128,5 +128,5 @@
       "sha256": "79a61a1a5e697abc930ab865b65f98e17efa05383522c26f7c31150d2c5a1333"
     }
   ],
-  "releaseNotes": "Add category-aware View.get(name, categoryPath), require full category paths for Page.is page-library lookups, and update all three task scripts to pass PAGE_CATEGORY."
+  "releaseNotes": "Add View.find(text) live accessibility-tree lookup with refreshed screen bounds and simulated tap; preserve complete page hierarchy in Windows feature editor."
 }
