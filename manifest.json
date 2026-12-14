@@ -117,7 +117,7 @@
     },
     {
       "path": "lib/qq-script-kit.js",
-      "sha256": "20857253ced446494b7646a908ff0878e8afdd74fbf1113cd507d75d94c46b3c"
+      "sha256": "7021c3e8f997d57f26c94824c488ca23fd69716d0211961fe5b01c4cd1024927"
     },
     {
       "path": "data/control_library.json",
@@ -128,5 +128,5 @@
       "sha256": "79a61a1a5e697abc930ab865b65f98e17efa05383522c26f7c31150d2c5a1333"
     }
   ],
-  "releaseNotes": "Add View.find(text) live accessibility-tree lookup with refreshed screen bounds and simulated tap; preserve complete page hierarchy in Windows feature editor."
+  "releaseNotes": "View.find supports exact, contains, starts, ends, regex and ignore_numbers; script lookup uses the first match. The Windows tester will show all matches without saving."
 }
