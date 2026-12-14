@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.34",
+  "scriptVersion": "0.6.35",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -74,8 +74,8 @@
       "name": "腾讯视频看广告领金币",
       "description": "腾讯视频看广告领金币20任务",
       "entrypoint": "scripts/txsp_jbzx_kggljb.js",
-      "version": "0.1.1",
-      "sha256": "bc0fa0cea63554901b03abfdf4cabcb72051dd2a94441aecd17f703f20e07eca"
+      "version": "0.1.2",
+      "sha256": "1f9f98a52ca3f23605bd792d2d37ee3de99a301d3302cd3539c1e19d7af5673e"
     }
   ],
   "files": [
@@ -109,7 +109,7 @@
     },
     {
       "path": "scripts/txsp_jbzx_kggljb.js",
-      "sha256": "bc0fa0cea63554901b03abfdf4cabcb72051dd2a94441aecd17f703f20e07eca"
+      "sha256": "1f9f98a52ca3f23605bd792d2d37ee3de99a301d3302cd3539c1e19d7af5673e"
     },
     {
       "path": "scripts/txsp_jbzx_ksh.js",
