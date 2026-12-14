@@ -56,7 +56,8 @@
                     view.click();
                 }else{
                     log.info("兜底按钮");
-                    Action.click("关闭[坐标]", "腾讯视频 / 广告", true);
+                    Action.back();
+                    //Action.click("关闭[坐标]", "腾讯视频 / 广告", true);
                 }
             }
 
