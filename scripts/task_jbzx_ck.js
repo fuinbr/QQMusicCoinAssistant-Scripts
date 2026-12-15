@@ -196,7 +196,7 @@
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
          var view1 = View.find("看广告抽片");
-        if(view1..isExists() ){
+        if(view1.isExists() ){
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
             device.wait(1000);
