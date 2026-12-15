@@ -192,11 +192,11 @@
     }
 
 
+    var count = 0;
     while (CONFIG.maxRounds === 0 || round < CONFIG.maxRounds) {
         round++;
-         var view1 = View.find("看广告抽主题卡片");
-      var view2 = View.find("今日免费次数已用完");
-        if(view1..isExists() || view2.isExists()){
+         var view1 = View.find("看广告抽片");
+        if(view1..isExists() ){
             //Action.click("看广告5秒");
             // 控件库命名调用：5秒任务
             device.wait(1000);
