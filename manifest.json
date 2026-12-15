@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.36",
+  "scriptVersion": "0.6.37",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -66,8 +66,8 @@
       "name": "抽卡",
       "description": "QQ音乐抽卡看视频任务",
       "entrypoint": "scripts/task_jbzx_ck.js",
-      "version": "0.1.0",
-      "sha256": "a960397a83f010bde5c5762f7c7bf4588882306fde4653763296a0cc79dbec0c"
+      "version": "0.1.1",
+      "sha256": "b03bc392bc4a9b2ef5cee39e7b1a2eef4d311c0b988fd7304ba4b561a09a91da"
     },
     {
       "id": "txsp_jbzx_ksh_js",
@@ -113,7 +113,7 @@
     },
     {
       "path": "scripts/task_jbzx_ck.js",
-      "sha256": "a960397a83f010bde5c5762f7c7bf4588882306fde4653763296a0cc79dbec0c"
+      "sha256": "b03bc392bc4a9b2ef5cee39e7b1a2eef4d311c0b988fd7304ba4b561a09a91da"
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
