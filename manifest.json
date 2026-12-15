@@ -66,7 +66,8 @@
       "name": "抽卡",
       "description": "QQ音乐抽卡看视频任务",
       "entrypoint": "scripts/task_jbzx_ck.js",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "sha256": "a960397a83f010bde5c5762f7c7bf4588882306fde4653763296a0cc79dbec0c"
     },
     {
       "id": "txsp_jbzx_ksh_js",
@@ -109,6 +110,10 @@
     {
       "path": "scripts/task_hbrw.js",
       "sha256": "4ce0c44be2409b6e05154716c679e13304cc401400e39ffb85ed0832b32f8d36"
+    },
+    {
+      "path": "scripts/task_jbzx_ck.js",
+      "sha256": "a960397a83f010bde5c5762f7c7bf4588882306fde4653763296a0cc79dbec0c"
     },
     {
       "path": "scripts/task_jbzx_kgglhl.js",
