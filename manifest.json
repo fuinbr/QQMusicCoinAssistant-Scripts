@@ -128,8 +128,7 @@
       "sha256": "de1e6133a2115b2b7c04087881124c1cd7f9f3672fe47daff0a58b1f36f56d97"
     },
     {
-      "path": "lib/qq-script-kit.js",
-      "sha256": "20857253ced446494b7646a908ff0878e8afdd74fbf1113cd507d75d94c46b3c"
+      "path": "lib/qq-script-kit.js"
     },
     {
       "path": "data/control_library.json",
