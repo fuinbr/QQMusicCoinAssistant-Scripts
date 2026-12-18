@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.42",
+  "scriptVersion": "0.6.43",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -133,7 +133,7 @@
     },
     {
       "path": "data/control_library.json",
-      "sha256": "cd0179f1aae3ca70c866236dc3665801b3e7a6497007829474cfdd16e57ba1b6"
+      "sha256": "16998292ebce1580568cb09edc2ee297f8324ff574ea5618d65a17700d33ad08"
     },
     {
       "path": "data/page_library.json",
