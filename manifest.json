@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "scriptVersion": "0.6.44",
+  "scriptVersion": "0.6.45",
   "channel": "stable",
   "minAppVersion": "0.6.0",
   "entrypoint": "scripts/main.js",
@@ -129,7 +129,7 @@
     },
     {
       "path": "lib/qq-script-kit.js",
-      "sha256": "81e96667ebf97c23ab9a5547d80cb40bee2e0d21fe590f4378f89f44128522fd"
+      "sha256": "79c3fc6fcecb805e8aebc3eb1692140c81200781a0b12ca698f9d8d7fd4a76f3"
     },
     {
       "path": "data/control_library.json",
